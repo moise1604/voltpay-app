@@ -1401,7 +1401,7 @@ const COUNTRIES = {
     // Fit nicely between slogan and form — small but clear
     const BASE_W = 300, BASE_H = 320;
     const SCALE = 2; // physical pixels per logical
-    const DISPLAY = 56; // display px wide
+    const DISPLAY = 90; // display px wide
     const displayH = Math.round(DISPLAY * BASE_H / BASE_W);
     canvas.style.width  = DISPLAY + 'px';
     canvas.style.height = displayH + 'px';
@@ -1409,7 +1409,7 @@ const COUNTRIES = {
     canvas.width  = W;
     canvas.height = H;
     const ctx = canvas.getContext('2d');
-    const COLS = 26, ROWS = Math.round(COLS * BASE_H / BASE_W);
+    const COLS = 34, ROWS = Math.round(COLS * BASE_H / BASE_W);
     const CW = W / COLS, CH = H / ROWS;
     const scaleX = BASE_W / COLS, scaleY = BASE_H / ROWS;
     const cells = [];
