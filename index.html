@@ -1325,12 +1325,107 @@ const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZ
 let sb;
 try { sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY); } catch(e) { console.error('Supabase init failed', e); }
 
-// ── METER STORE (localStorage) ──
-function getMeters() {
+// ── METER STORE (Supabase-first, localStorage fallback) ──
+let _metersCache = null; // in-memory cache for this session
+
+function _lsGetMeters() {
   try { return JSON.parse(localStorage.getItem('vp_meters') || '[]'); } catch(e) { return []; }
 }
-function saveMeters(m) {
+function _lsSaveMeters(m) {
   try { localStorage.setItem('vp_meters', JSON.stringify(m)); } catch(e) {}
+}
+
+function getCurrentUserId() {
+  // Sync accessor — relies on currentUser set by goToApp
+  return window._currentUserId || null;
+}
+
+async function loadMetersFromSupabase() {
+  if (!sb) return null;
+  try {
+    const { data: { session } } = await sb.auth.getSession();
+    if (!session) return null;
+    const uid = session.user.id;
+    window._currentUserId = uid;
+    const { data, error } = await sb.from('meters').select('*').eq('user_id', uid).order('created_at');
+    if (error) { console.warn('Supabase meters load error', error); return null; }
+    // Map DB columns to app object shape
+    return (data || []).map(r => ({
+      serial:    r.serial,
+      nickname:  r.nickname,
+      country:   r.country,
+      flag:      r.flag,
+      currency:  r.currency,
+      util:      r.util,
+      addedAt:   r.created_at,
+      apiUser:   r.api_user,
+      apiPass:   r.api_pass,
+      apiSecret: r.api_secret,
+      _dbId:     r.id
+    }));
+  } catch(e) { console.warn('loadMetersFromSupabase exception', e); return null; }
+}
+
+function getMeters() {
+  // Sync read — returns cache or localStorage
+  if (_metersCache !== null) return _metersCache;
+  return _lsGetMeters();
+}
+
+async function getMetersAsync() {
+  // Async read — tries Supabase first
+  const remote = await loadMetersFromSupabase();
+  if (remote !== null) {
+    _metersCache = remote;
+    _lsSaveMeters(remote); // keep local in sync
+    return remote;
+  }
+  return _lsGetMeters();
+}
+
+function saveMeters(m) {
+  // Sync local save — used for in-place array mutations
+  _metersCache = m;
+  _lsSaveMeters(m);
+}
+
+async function addMeterToSupabase(meterObj) {
+  if (!sb) return false;
+  try {
+    const { data: { session } } = await sb.auth.getSession();
+    if (!session) return false;
+    const uid = session.user.id;
+    window._currentUserId = uid;
+    const row = {
+      user_id:    uid,
+      serial:     meterObj.serial,
+      nickname:   meterObj.nickname,
+      country:    meterObj.country,
+      flag:       meterObj.flag,
+      currency:   meterObj.currency,
+      util:       meterObj.util,
+      api_user:   meterObj.apiUser,
+      api_pass:   meterObj.apiPass,
+      api_secret: meterObj.apiSecret
+    };
+    const { error } = await sb.from('meters').insert(row);
+    if (error) { console.warn('Supabase meter insert error', error); return false; }
+    _metersCache = null; // invalidate cache so next load re-fetches
+    return true;
+  } catch(e) { console.warn('addMeterToSupabase exception', e); return false; }
+}
+
+async function deleteMeterFromSupabase(serial) {
+  if (!sb) return false;
+  try {
+    const { data: { session } } = await sb.auth.getSession();
+    if (!session) return false;
+    const uid = session.user.id;
+    const { error } = await sb.from('meters').delete().eq('user_id', uid).eq('serial', serial);
+    if (error) { console.warn('Supabase meter delete error', error); return false; }
+    _metersCache = null;
+    return true;
+  } catch(e) { console.warn('deleteMeterFromSupabase exception', e); return false; }
 }
 
 // Country configs
@@ -1510,17 +1605,24 @@ async function handleSignOut() {
   showScreen('screen-auth');
 }
 
-function goToApp(user) {
+async function goToApp(user) {
   if (user) {
+    window._currentUserId = user.id;
     const name = user.user_metadata?.full_name || user.email || 'User';
     const initials = name.split(' ').map(w => w[0]).join('').substring(0,2).toUpperCase();
     document.getElementById('profile-avatar').textContent = initials;
     document.getElementById('profile-name').textContent = name;
     document.getElementById('profile-email').textContent = user.email || '';
   }
+  showScreen('screen-home');
+  // Load meters from Supabase, then refresh UI
+  const remote = await loadMetersFromSupabase();
+  if (remote !== null) {
+    _metersCache = remote;
+    _lsSaveMeters(remote);
+  }
   renderHomeMeters();
   renderMetersScreen();
-  showScreen('screen-home');
 }
 
 // ── NAVIGATION ──
@@ -1745,7 +1847,7 @@ async function onSerialInput() {
   }
 }
 
-function saveMeter() {
+async function saveMeter() {
   const serial   = document.getElementById('add-serial').value.trim();
   const nickname = document.getElementById('add-nickname').value.trim();
   if (!serial || !selectedCountry) return;
@@ -1764,7 +1866,11 @@ function saveMeter() {
   }
 
   const addBtn = document.getElementById('add-meter-btn');
-  meters.push({
+  const addBtn2 = document.getElementById('add-meter-btn');
+  addBtn2.disabled = true;
+  addBtn2.innerHTML = '<span class="spinner"></span>Saving...';
+
+  const newMeter = {
     serial,
     nickname:  nickname || serial,
     country:   selectedCountry.name,
@@ -1775,8 +1881,24 @@ function saveMeter() {
     apiUser:   addBtn.dataset.apiUser   || '',
     apiPass:   addBtn.dataset.apiPass   || '',
     apiSecret: addBtn.dataset.apiSecret || ''
-  });
-  saveMeters(meters);
+  };
+
+  // Save to Supabase (primary) and localStorage (fallback)
+  const savedRemote = await addMeterToSupabase(newMeter);
+  if (!savedRemote) {
+    // Fallback: save locally
+    meters.push(newMeter);
+    saveMeters(meters);
+  }
+  // Reload from Supabase to get fresh list (or refresh local cache)
+  const refreshed = await loadMetersFromSupabase();
+  if (refreshed !== null) {
+    _metersCache = refreshed;
+    _lsSaveMeters(refreshed);
+  }
+
+  addBtn2.disabled = false;
+  addBtn2.textContent = 'Add Meter';
 
   // Reset form
   selectedCountry = null;
@@ -1796,8 +1918,9 @@ function saveMeter() {
 }
 
 // ── METERS LIST ──
-function renderMetersScreen() {
-  const meters = getMeters();
+async function renderMetersScreen() {
+  // Try Supabase first (async), fall back to cache/localStorage
+  const meters = await getMetersAsync();
   const el = document.getElementById('meters-list');
 
   if (meters.length === 0) {
@@ -1862,9 +1985,14 @@ function rechargeThisMeter(idx) {
   }, 50);
 }
 
-function removeMeter(idx) {
+async function removeMeter(idx) {
   if (!confirm('Remove this meter from your list?')) return;
   const meters = getMeters();
+  const removed = meters[idx];
+  if (removed) {
+    // Delete from Supabase
+    await deleteMeterFromSupabase(removed.serial);
+  }
   meters.splice(idx, 1);
   saveMeters(meters);
   renderMetersScreen();
@@ -1929,7 +2057,8 @@ async function swiniotBind(meter) {
   });
   const d = await r.json();
   // "already bound" is fine — treat as success
-  if (!d.success && !d.message?.includes('already')) throw new Error(d.message || 'Bind failed');
+  const msg = (d.message || '').toLowerCase();
+  if (!d.success && !msg.includes('already') && !msg.includes('bound') && !msg.includes('exist')) throw new Error(d.message || 'Bind failed');
   return d;
 }
 // ── END SWINIOT API ──────────────────────────────────────────────────────────
