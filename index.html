@@ -1820,10 +1820,8 @@ async function onSerialInput() {
   if (serial.length >= 8 && selectedCountry && apiUser && apiPass && apiSecret) {
     btn.innerHTML = '<span class="spinner"></span>Verifying...';
     btn.disabled = true;
-    // Pull API creds from the form inputs (shown below the serial)
-    const apiUser   = (document.getElementById('add-api-user')   || {}).value?.trim() || '';
-    const apiPass   = (document.getElementById('add-api-pass')   || {}).value?.trim() || '';
-    const apiSecret = (document.getElementById('add-api-secret') || {}).value?.trim() || '';
+    // Clear token cache so stale token doesn't cause "secret key error"
+    _swCache.token = null; _swCache.expires = 0;
     const tempMeter = { serial, apiUser, apiPass, apiSecret };
     try {
       // First bind (registers meter to account if not already)
