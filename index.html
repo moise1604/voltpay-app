@@ -891,7 +891,7 @@ body::before {
       <div style="display:flex;flex-direction:column;gap:8px;margin-top:8px">
         <input class="form-input" type="text"     placeholder="API Account (e.g. 15875668974)" id="add-api-user"   oninput="onSerialInput()" style="font-size:0.85rem">
         <input class="form-input" type="password" placeholder="API Password"                   id="add-api-pass"   oninput="onSerialInput()" style="font-size:0.85rem">
-        <input class="form-input" type="text"     placeholder="Secret Key"                     id="add-api-secret" oninput="onSerialInput()" style="font-size:0.85rem">
+        <input class="form-input" type="text" placeholder="Secret Key" id="add-api-secret" oninput="onSerialInput()" style="font-size:0.85rem" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
       </div>
     </details>
 
@@ -1576,8 +1576,12 @@ window.addEventListener('DOMContentLoaded', async () => {
   }, 300);
   if (sb) {
     const { data: { session } } = await sb.auth.getSession();
-    if (session) goToApp(session.user);
+    if (session) {
+      await goToApp(session.user); // goToApp loads Supabase meters and renders
+      return;
+    }
   }
+  // Not logged in — just render from localStorage (empty on first visit)
   renderMetersScreen();
   renderHomeMeters();
 });
