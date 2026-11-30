@@ -1695,7 +1695,7 @@ function selectCountry(el) {
   onSerialInput();
 }
 
-function onSerialInput() {
+async function onSerialInput() {
   const serial = document.getElementById('add-serial').value.trim();
   const btn    = document.getElementById('add-meter-btn');
   const vBox   = document.getElementById('verify-box');
