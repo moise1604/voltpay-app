@@ -2009,7 +2009,7 @@ const _swCache = { token: null, expires: 0 };
 async function swiniotToken(username, password, secret) {
   const now = Date.now();
   if (_swCache.token && now < _swCache.expires) return _swCache.token;
-  const url = `${SWINIOT_BASE}/open/api/getToken/${encodeURIComponent(username)}/${encodeURIComponent(password)}/${encodeURIComponent(secret)}`;
+  const url = `${SWINIOT_BASE}/open/api/getToken/${encodeURIComponent(username)}/${encodeURIComponent(password)}/${secret}`;
   const r = await fetch(url);
   const d = await r.json();
   if (!d.success) throw new Error(d.message || 'Token error');
