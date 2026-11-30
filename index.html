@@ -1322,7 +1322,8 @@ function dismissInstall() {
 // ── SUPABASE ──
 const SUPABASE_URL = 'https://odoesozpxyqetryrdejs.supabase.co';
 const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9kb2Vzb3pweHlxZXRyeXJkZWpzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQ0ODQ0NDgsImV4cCI6MjExMDA2MDQ0OH0.6y28lCkGGiupvR_Dk13g_lUn8EMq8axVNmbeHv86qwU';
-const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+let sb;
+try { sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY); } catch(e) { console.error('Supabase init failed', e); }
 
 // ── METER STORE (localStorage) ──
 function getMeters() {
@@ -1478,8 +1479,10 @@ window.addEventListener('DOMContentLoaded', async () => {
       window.initAfricaCanvas();
     }
   }, 300);
-  const { data: { session } } = await sb.auth.getSession();
-  if (session) goToApp(session.user);
+  if (sb) {
+    const { data: { session } } = await sb.auth.getSession();
+    if (session) goToApp(session.user);
+  }
   renderMetersScreen();
   renderHomeMeters();
 });
