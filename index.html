@@ -1358,9 +1358,9 @@ async function loadMetersFromSupabase() {
       currency:  r.currency,
       util:      r.util,
       addedAt:   r.created_at,
-      apiUser:   r.api_user,
-      apiPass:   r.api_pass,
-      apiSecret: r.api_secret,
+      apiUser:   r.apiuser,
+      apiPass:   r.apipass,
+      apiSecret: r.apisecret,
       _dbId:     r.id
     }));
   } catch(e) { console.warn('loadMetersFromSupabase exception', e); return null; }
@@ -1404,9 +1404,9 @@ async function addMeterToSupabase(meterObj) {
       flag:       meterObj.flag,
       currency:   meterObj.currency,
       util:       meterObj.util,
-      api_user:   meterObj.apiUser,
-      api_pass:   meterObj.apiPass,
-      api_secret: meterObj.apiSecret
+      apiuser:   meterObj.apiUser,
+      apipass:   meterObj.apiPass,
+      apisecret: meterObj.apiSecret
     };
     const { error } = await sb.from('meters').insert(row);
     if (error) { console.warn('Supabase meter insert error', error); return false; }
