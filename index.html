@@ -1469,7 +1469,13 @@ const COUNTRIES = {
 
 // ── INIT ──
 window.addEventListener('DOMContentLoaded', async () => {
-  window.initAfricaCanvas && window.initAfricaCanvas();
+  // Init Africa canvas after a tick so the screen has real dimensions
+  setTimeout(() => {
+    if (window.initAfricaCanvas && !window._africaCanvasRunning) {
+      window._africaCanvasRunning = true;
+      window.initAfricaCanvas();
+    }
+  }, 100);
   const { data: { session } } = await sb.auth.getSession();
   if (session) goToApp(session.user);
   renderMetersScreen();
@@ -1520,6 +1526,10 @@ function showScreen(id) {
   if (id === 'screen-meters') renderMetersScreen();
   if (id === 'screen-home') renderHomeMeters();
   if (id === 'screen-recharge') renderRechargeSelect();
+  if ((id === 'screen-auth' || id === 'screen-register') && window.initAfricaCanvas && !window._africaCanvasRunning) {
+    window._africaCanvasRunning = true;
+    window.initAfricaCanvas();
+  }
 }
 
 function showTab(tab, el) {
