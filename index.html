@@ -379,6 +379,8 @@ body::before {
 }
 #authAfricaCanvas {
   display: block;
+  width: 90px;
+  height: 96px;
   /* rendered at half physical size for sharpness */
 }
 .auth-africa-label {
@@ -1475,7 +1477,7 @@ window.addEventListener('DOMContentLoaded', async () => {
       window._africaCanvasRunning = true;
       window.initAfricaCanvas();
     }
-  }, 100);
+  }, 300);
   const { data: { session } } = await sb.auth.getSession();
   if (session) goToApp(session.user);
   renderMetersScreen();
