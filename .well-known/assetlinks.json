@@ -1,0 +1,10 @@
+[{
+  "relation": ["delegate_permission/common.handle_all_urls"],
+  "target": {
+    "namespace": "android_app",
+    "package_name": "africa.voltpay.app",
+    "sha256_cert_fingerprints": [
+      "68:D4:4F:23:48:60:1B:64:B9:18:90:EE:1D:60:00:00:92:6E:DB:5D:3D:E9:58:4C:5D:E7:36:22:54:F3:50:66"
+    ]
+  }
+}]
