@@ -1,0 +1,105 @@
+<title>VoltPay Privacy Policy</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap">
+
+<style>
+:root {
+  --bg: #f8f9fc; --surface: #ffffff; --fg: #1a2342; --fg-mid: #4a5578;
+  --fg-muted: #7a86a8; --accent: #0D2B8A; --accent-light: #e8ecf8;
+  --border: #e2e6f0; --radius: 10px; color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0d1120; --surface: #131929; --fg: #e8ecf8; --fg-mid: #9ba8c8;
+    --fg-muted: #5a6688; --accent: #3d5fd4; --accent-light: #1a2342;
+    --border: #1f2d4a; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0d1120; --surface: #131929; --fg: #e8ecf8; --fg-mid: #9ba8c8;
+  --fg-muted: #5a6688; --accent: #3d5fd4; --accent-light: #1a2342;
+  --border: #1f2d4a; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font-family: 'Inter', system-ui, sans-serif; font-size: 15px; line-height: 1.7; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 0; }
+.header-band { background: var(--accent); margin-left: calc(-1 * max(16px, env(safe-area-inset-left, 0px))); margin-right: calc(-1 * max(16px, env(safe-area-inset-right, 0px))); padding: 36px max(32px, calc(16px + env(safe-area-inset-left, 0px))); margin-top: calc(-1 * env(safe-area-inset-top, 0px)); padding-top: calc(env(safe-area-inset-top, 0px) + 36px); }
+.logo-row { display: flex; align-items: center; gap: 10px; margin-bottom: 20px; }
+.logo-mark { width: 36px; height: 36px; background: rgba(255,255,255,0.15); border-radius: 8px; display: flex; align-items: center; justify-content: center; }
+.logo-mark svg { width: 20px; height: 20px; }
+.logo-name { font-family: 'Space Grotesk', sans-serif; font-size: 1.1rem; font-weight: 700; color: #ffffff; letter-spacing: 0.01em; }
+.header-title { font-family: 'Space Grotesk', sans-serif; font-size: 1.75rem; font-weight: 700; color: #ffffff; margin: 0 0 6px; text-wrap: balance; }
+.header-meta { color: rgba(255,255,255,0.65); font-size: 0.85rem; }
+.content { max-width: 700px; margin: 0 auto; padding-block: 40px 72px; }
+.intro-card { background: var(--accent-light); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px 24px; margin-bottom: 36px; font-size: 0.925rem; color: var(--fg-mid); line-height: 1.65; }
+.intro-card strong { color: var(--fg); }
+section { margin-bottom: 36px; }
+h2 { font-family: 'Space Grotesk', sans-serif; font-size: 1.1rem; font-weight: 600; color: var(--fg); margin: 0 0 12px; display: flex; align-items: center; gap: 10px; }
+h2 .num { display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; background: var(--accent); color: #fff; font-size: 0.75rem; font-weight: 700; border-radius: 50%; flex-shrink: 0; font-family: 'Inter', sans-serif; letter-spacing: 0; }
+p { margin: 0 0 14px; color: var(--fg-mid); }
+p:last-child { margin-bottom: 0; }
+ul { margin: 0 0 14px; padding-left: 20px; color: var(--fg-mid); }
+ul li { margin-bottom: 6px; }
+ul li:last-child { margin-bottom: 0; }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px 24px; }
+.data-table { width: 100%; border-collapse: collapse; font-size: 0.875rem; margin-top: 4px; }
+.data-table th { text-align: left; color: var(--fg-muted); font-weight: 500; font-size: 0.775rem; letter-spacing: 0.06em; text-transform: uppercase; padding: 0 12px 10px 0; border-bottom: 1px solid var(--border); }
+.data-table td { vertical-align: top; color: var(--fg-mid); padding: 10px 12px 10px 0; border-bottom: 1px solid var(--border); }
+.data-table tr:last-child td { border-bottom: none; }
+.data-table td:first-child { color: var(--fg); font-weight: 500; white-space: nowrap; }
+.chip-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+.chip { display: inline-flex; align-items: center; gap: 6px; background: var(--accent-light); color: var(--accent); border: 1px solid var(--border); border-radius: 100px; padding: 4px 12px; font-size: 0.8rem; font-weight: 500; }
+.chip svg { width: 13px; height: 13px; opacity: 0.8; }
+.divider { border: none; border-top: 1px solid var(--border); margin: 36px 0; }
+.contact-block { background: var(--surface); border: 1px solid var(--border); border-left: 3px solid var(--accent); border-radius: var(--radius); padding: 20px 24px; }
+.contact-block p { margin-bottom: 6px; }
+.contact-label { font-size: 0.775rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--fg-muted); margin-bottom: 10px; }
+.contact-email { font-weight: 500; color: var(--accent); word-break: break-all; }
+.footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--border); font-size: 0.8rem; color: var(--fg-muted); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; }
+</style>
+
+<div class="header-band">
+  <div class="logo-row">
+    <div class="logo-mark">
+      <svg viewBox="0 0 20 20" fill="none"><path d="M11 2L4 11h7l-2 7 7-9h-7l2-7z" fill="white"/></svg>
+    </div>
+    <span class="logo-name">VoltPay</span>
+  </div>
+  <h1 class="header-title">Privacy Policy</h1>
+  <div class="header-meta">Last updated: November 30, 2026 &nbsp;·&nbsp; Effective: December 1, 2026</div>
+</div>
+
+<div class="content">
+  <div class="intro-card"><strong>VoltPay is built for people who need reliable energy access across Africa.</strong> This policy explains clearly what information we collect, why we collect it, and how we protect it. We collect only what we need to provide our service — meter management and mobile recharge — and we do not sell your personal data.</div>
+
+  <section><h2><span class="num">1</span> Who We Are</h2><div class="card"><p>VoltPay is operated by <strong>Metriq Technologies Inc.</strong>, a technology company providing smart meter management and energy recharge services across Africa.</p><p><strong>Service:</strong> voltpay.africa<br><strong>Contact:</strong> support@metriq.africa<br><strong>Country of operation:</strong> Canada (registered) with operations in Africa</p></div></section>
+
+  <section><h2><span class="num">2</span> Information We Collect</h2><div class="card"><div style="overflow-x:auto;"><table class="data-table"><thead><tr><th>Data</th><th>What it includes</th><th>Why we collect it</th></tr></thead><tbody><tr><td>Account info</td><td>First name, last name, email address, password (hashed)</td><td>To create and secure your account</td></tr><tr><td>Contact info</td><td>Phone number</td><td>For payment processing and account recovery</td></tr><tr><td>Meter data</td><td>Meter serial numbers, meter nicknames, country</td><td>To display and manage your electricity meters</td></tr><tr><td>Transaction data</td><td>Recharge amounts, payment method, timestamps, transaction status</td><td>To process payments and show your history</td></tr><tr><td>Device &amp; usage</td><td>Device type, app version, language preference</td><td>To improve app performance and usability</td></tr></tbody></table></div><p style="margin-top:14px;">We do <strong>not</strong> collect payment card numbers directly. Card processing is handled entirely by our payment partners (see Section 4).</p></div></section>
+
+  <section><h2><span class="num">3</span> How We Use Your Information</h2><div class="card"><ul><li><strong>Provide the service</strong> — authenticate you, display your meters, process recharges, and show transaction history</li><li><strong>Communicate with you</strong> — send transaction confirmations, security alerts, and service updates</li><li><strong>Improve VoltPay</strong> — analyze usage patterns in aggregate to make the app better</li><li><strong>Comply with law</strong> — meet legal obligations in jurisdictions where we operate</li><li><strong>Prevent fraud</strong> — detect and block unauthorized transactions</li></ul><p>We do not use your data for advertising, and we do not build behavioral profiles for sale to third parties.</p></div></section>
+
+  <section><h2><span class="num">4</span> Third-Party Services</h2><div class="card"><p>VoltPay uses these trusted third-party providers to operate:</p><div class="chip-row" style="margin-bottom:16px;"><span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>PesaPal</span><span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>Supabase</span><span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>Swiniot API</span></div><div style="overflow-x:auto;"><table class="data-table"><thead><tr><th>Provider</th><th>Purpose</th><th>Data shared</th></tr></thead><tbody><tr><td>PesaPal</td><td>Payment processing (mobile money, cards)</td><td>Name, email, phone, transaction amount</td></tr><tr><td>Supabase</td><td>Database and user authentication</td><td>All account and meter data (stored securely)</td></tr><tr><td>Swiniot</td><td>Smart meter verification and recharge API (Rwanda)</td><td>Meter serial number, recharge token</td></tr></tbody></table></div><p style="margin-top:14px;">Each provider is contractually required to protect your data and use it only to provide services to VoltPay. We do not share your data with any other third party except as required by law.</p></div></section>
+
+  <section><h2><span class="num">5</span> Data Storage &amp; Security</h2><div class="card"><ul><li><strong>Storage:</strong> Your data is stored on Supabase servers with industry-standard encryption at rest and in transit (TLS 1.2+)</li><li><strong>Passwords:</strong> Never stored in plain text — hashed using bcrypt</li><li><strong>Access controls:</strong> Row-level security ensures you can only access your own data</li><li><strong>Retention:</strong> We keep your account data while your account is active. Transaction records are kept for 7 years for financial compliance. You may request deletion of personal data at any time (see Section 7)</li></ul></div></section>
+
+  <section><h2><span class="num">6</span> Your Rights</h2><div class="card"><p>Depending on your country, you have the right to:</p><ul><li><strong>Access</strong> — request a copy of the personal data we hold about you</li><li><strong>Correct</strong> — update inaccurate information in your account settings</li><li><strong>Delete</strong> — request that we delete your account and personal data</li><li><strong>Portability</strong> — receive your data in a machine-readable format</li><li><strong>Object</strong> — opt out of non-essential data processing</li></ul><p>To exercise these rights, email us at <strong>support@metriq.africa</strong> with your request. We respond within 30 days.</p></div></section>
+
+  <section><h2><span class="num">7</span> Account Deletion</h2><div class="card"><p>You may delete your VoltPay account at any time:</p><ul><li><strong>In-app:</strong> Go to <em>Profile → Delete Account</em></li><li><strong>By email:</strong> Send a deletion request to support@metriq.africa from your registered email address</li></ul><p>Upon deletion, your name, email, phone number, and meter list are permanently removed. Transaction records may be retained for up to 7 years as required by financial regulations.</p></div></section>
+
+  <section><h2><span class="num">8</span> Children's Privacy</h2><div class="card"><p>VoltPay is not intended for users under the age of 18. We do not knowingly collect personal information from children. If you believe a child has created an account, please contact us at support@metriq.africa and we will promptly remove the account.</p></div></section>
+
+  <section><h2><span class="num">9</span> Cookies &amp; Local Storage</h2><div class="card"><p>VoltPay uses browser local storage to remember your language preference (English or French) and to keep you signed in between sessions. We do not use advertising cookies or third-party tracking cookies. No data stored locally is shared with third parties.</p></div></section>
+
+  <section><h2><span class="num">10</span> Changes to This Policy</h2><div class="card"><p>We may update this privacy policy as VoltPay grows and regulations evolve. When we make material changes, we will notify you by email or by displaying a notice in the app. The "Last updated" date at the top of this page always reflects the most recent version. Continued use of VoltPay after a policy update constitutes acceptance of the revised terms.</p></div></section>
+
+  <hr class="divider">
+  <div class="contact-label">Contact &amp; Questions</div>
+  <div class="contact-block">
+    <p>If you have questions about this privacy policy or how we handle your data, we're here to help.</p>
+    <p><strong>Metriq Technologies Inc.</strong><br>Operating VoltPay at voltpay.africa</p>
+    <p class="contact-email">support@metriq.africa</p>
+  </div>
+  <div class="footer">
+    <span>© 2026 Metriq Technologies Inc. — VoltPay</span>
+    <span>voltpay.africa/privacy</span>
+  </div>
+</div>
