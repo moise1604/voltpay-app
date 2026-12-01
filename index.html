@@ -935,6 +935,13 @@ body::before {
 
 <!-- PROFILE SCREEN -->
 <div id="screen-profile" class="screen">
+  <div class="topbar">
+    <button class="icon-btn" onclick="showScreen('screen-home'); showTab('home', document.querySelector('.nav-item'))" style="margin-left:-4px">
+      <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+    </button>
+    <div class="logo" style="font-size:1rem" data-i18n="navProfile">Profile</div>
+    <div style="width:36px"></div>
+  </div>
   <div class="profile-hero">
     <div class="avatar" id="profile-avatar">MM</div>
     <div class="profile-name" id="profile-name">Moise Manzi</div>
@@ -1658,14 +1665,17 @@ function renderHomeMeters() {
 
   if (meters.length === 0) {
     chipsEl.innerHTML = '';
-    countEl.textContent = 'No meters added yet';
+    countEl.textContent = t('noMetersYet');
     totalEl.textContent = '0 RWF';
     return;
   }
 
-  countEl.textContent = meters.length + ' meter' + (meters.length > 1 ? 's' : '') + ' across ' +
-    [...new Set(meters.map(m => m.country))].length + ' countr' +
-    ([...new Set(meters.map(m => m.country))].length > 1 ? 'ies' : 'y');
+  const nC = [...new Set(meters.map(m => m.country))].length;
+  if (_lang === 'FR') {
+    countEl.textContent = meters.length + ' compteur' + (meters.length > 1 ? 's' : '') + ' dans ' + nC + ' pays';
+  } else {
+    countEl.textContent = meters.length + ' meter' + (meters.length > 1 ? 's' : '') + ' across ' + nC + ' countr' + (nC > 1 ? 'ies' : 'y');
+  }
 
   totalEl.textContent = '45,000 RWF';
 
@@ -1696,7 +1706,8 @@ function renderRechargeSelect() {
     if (m) {
       const c = COUNTRIES[m.country] || {};
       document.getElementById('recharge-currency-hint').textContent =
-        'Currency: ' + (c.currency || 'RWF') + ' | Utility: ' + (c.util || '');
+        (_lang === 'FR' ? 'Devise : ' : 'Currency: ') + (c.currency || 'RWF') + ' | ' +
+        (_lang === 'FR' ? 'Utilité : ' : 'Utility: ') + (c.util || '');
       renderPayMethods(c.payments || []);
     }
   };
@@ -1725,7 +1736,7 @@ function renderPayMethods(methods) {
       '<div class="pay-logo ' + m.logoClass + '">' + m.logo.replace('\n', '<br>') + '</div>' +
       '<div class="pay-info">' +
         '<div class="pay-name">' + escHtml(m.name) + '</div>' +
-        '<div class="pay-desc">' + escHtml(m.desc) + '</div>' +
+        '<div class="pay-desc">' + escHtml(m.desc.replace('Instant', t('instant')).replace('International', t('international'))) + '</div>' +
       '</div>' +
       '<div class="pay-check"></div>' +
     '</div>'
@@ -2237,6 +2248,8 @@ const TRANSLATIONS = {
     passwordTooShort:  'Password must be at least 8 characters.',
     registrationFailed:'Registration failed: ',
     rechargeBtn:       'Pay & Recharge →',
+    instant:           'Instant',
+    international:     'International',
   },
   FR: {
     // Auth
@@ -2359,6 +2372,8 @@ const TRANSLATIONS = {
     passwordTooShort:  'Le mot de passe doit comporter au moins 8 caractères.',
     registrationFailed:'Échec de l\'inscription : ',
     rechargeBtn:       'Payer & Recharger →',
+    instant:           'Instantané',
+    international:     'International',
   }
 };
 
