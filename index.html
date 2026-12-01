@@ -1,26 +1,8 @@
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
 <title>VoltPay</title>
-<meta name="description" content="Pay electricity for your family in Africa — instantly from anywhere in the world. By Metriq Technologies.">
-<meta name="theme-color" content="#0D2B8A">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="VoltPay">
-<meta name="mobile-web-app-capable" content="yes">
-<link rel="manifest" href="/manifest.json">
-<link rel="apple-touch-icon" href="/icons/icon-192.png">
-<link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500&display=swap">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script>
-if ('serviceWorker' in navigator) {
-  window.addEventListener('load', () => {
-    navigator.serviceWorker.register('/sw.js')
-      .then(reg => console.log('VoltPay SW registered:', reg.scope))
-      .catch(err => console.log('SW registration failed:', err));
-  });
-}
-</script>
 
 <style>
 :root {
@@ -66,21 +48,13 @@ if ('serviceWorker' in navigator) {
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 html, body {
   height: 100%; font-family: 'Inter', system-ui, sans-serif;
-  background: #0B1437; color: var(--fg);
+  background: var(--bg); color: var(--fg);
   font-size: 15px; line-height: 1.5; -webkit-font-smoothing: antialiased;
 }
 body {
   display: flex; flex-direction: column;
   max-width: 480px; margin: 0 auto;
   position: relative; overflow-x: hidden;
-  min-height: 100%; background: var(--bg);
-}
-/* Show elegant side borders only on wide screens (desktop/tablet) */
-@media (min-width: 520px) {
-  body {
-    border-left: 3px solid #0B1437; border-right: 3px solid #0B1437;
-    box-shadow: none;
-  }
 }
 h1,h2,h3,h4 { font-family: 'Space Grotesk', sans-serif; text-wrap: balance; }
 
@@ -89,10 +63,9 @@ h1,h2,h3,h4 { font-family: 'Space Grotesk', sans-serif; text-wrap: balance; }
 
 .topbar {
   position: sticky; top: env(safe-area-inset-top, 0px); z-index: 10;
-  background: var(--surface); border-bottom: 2px solid #1565C0;
-  padding: 0.75rem max(16px, env(safe-area-inset-left, 0px));
+  background: var(--surface); border-bottom: 3px solid #1565C0;
+  padding: 0.9rem max(16px, env(safe-area-inset-left, 0px));
   display: flex; align-items: center; justify-content: space-between; gap: 12px;
-  box-shadow: 0 2px 12px rgba(13,43,138,0.07);
 }
 body::before {
   content: ""; position: fixed; inset: 0 0 auto;
@@ -122,18 +95,17 @@ body::before {
 .icon-btn svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 1.8; }
 
 .scroll-content {
-  flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch;
-  padding: 1.1rem max(16px, env(safe-area-inset-left, 0px));
-  padding-bottom: calc(76px + env(safe-area-inset-bottom, 0px));
-  display: flex; flex-direction: column; gap: 1rem;
+  flex: 1; overflow-y: auto;
+  padding: 1.25rem max(16px, env(safe-area-inset-left, 0px));
+  padding-bottom: calc(80px + env(safe-area-inset-bottom, 0px));
+  display: flex; flex-direction: column; gap: 1.25rem;
 }
 
 .bottom-nav {
   position: fixed; bottom: 0; left: 50%; transform: translateX(-50%);
   width: 100%; max-width: 480px;
-  background: var(--surface); border-top: 2px solid #1565C0;
+  background: var(--surface); border-top: 3px solid #1565C0;
   display: flex; padding-bottom: env(safe-area-inset-bottom, 0px); z-index: 10;
-  box-shadow: 0 -4px 20px rgba(13,43,138,0.08);
 }
 .nav-item {
   flex: 1; display: flex; flex-direction: column;
@@ -321,143 +293,64 @@ body::before {
 }
 .btn-secondary:hover { border-color: var(--accent); }
 
-/* AUTH SCREEN — full dark, single background, no panels */
+/* AUTH SCREEN */
 .auth-screen {
-  min-height: 100vh;
-  width: 100%;
-  display: flex;
-  flex-direction: column;
-  background: #0A1230;
-  position: relative;
-  overflow-x: hidden;
+  min-height: 100%; display: flex; flex-direction: column; gap: 0;
 }
-/* top glow behind logo */
-.auth-screen::before {
-  content: ""; position: absolute; top: -40px; left: 50%; transform: translateX(-50%);
-  width: 280px; height: 280px;
-  background: radial-gradient(circle, rgba(0,217,126,0.14) 0%, transparent 68%);
-  border-radius: 50%; pointer-events: none; z-index: 0;
-}
-.auth-screen::after { display: none; }
-
-/* logo zone: fixed height, logo + text centered */
 .auth-hero-band {
-  flex: 0 0 auto;
-  height: 42vh;
-  min-height: 220px;
-  max-height: 320px;
-  display: flex; flex-direction: column; align-items: center; justify-content: center;
-  gap: 10px; text-align: center;
-  padding: 0 24px;
-  position: relative; z-index: 1;
+  background: linear-gradient(150deg, var(--hero-a) 0%, var(--hero-b) 55%, #1E88E5 100%);
+  padding: 3rem max(24px, env(safe-area-inset-left, 0px)) 2.5rem;
+  display: flex; flex-direction: column; align-items: center; gap: 16px; text-align: center;
+  position: relative; overflow: hidden;
 }
-.auth-hero-band::before { display: none; }
-.auth-hero-band::after { display: none; }
-
+.auth-hero-band::before {
+  content: ""; position: absolute; top: -60px; right: -60px;
+  width: 220px; height: 220px; background: var(--accent); opacity: 0.12; border-radius: 50%;
+}
+.auth-hero-band::after {
+  content: ""; position: absolute; bottom: -80px; left: -40px;
+  width: 240px; height: 240px; background: var(--red); opacity: 0.09; border-radius: 50%;
+}
 .auth-logo-big {
-  width: 70px; height: 70px;
-  background: rgba(255,255,255,0.07);
-  border-radius: 18px;
-  display: flex; align-items: center; justify-content: center;
-  border: 1.5px solid rgba(0,217,126,0.35);
-  box-shadow: 0 0 28px rgba(0,217,126,0.2), 0 4px 16px rgba(0,0,0,0.5);
+  width: 80px; height: 80px; background: rgba(255,255,255,0.15);
+  border-radius: 24px; display: flex; align-items: center; justify-content: center;
+  border: 2px solid rgba(255,255,255,0.2); backdrop-filter: blur(8px);
   position: relative; z-index: 1;
 }
-.auth-logo-big svg { width: 34px; height: 34px; fill: #00D97E; filter: drop-shadow(0 0 6px rgba(0,217,126,0.8)); }
-.auth-hero-band h1 {
-  font-size: 1.8rem; font-weight: 800; color: #fff;
-  letter-spacing: -0.02em; line-height: 1; margin: 0;
-}
-.auth-hero-band .slogan {
-  color: rgba(255,255,255,0.5); font-size: 0.85rem;
-  font-style: italic; font-family: 'Georgia', 'Times New Roman', serif;
-  max-width: 220px; line-height: 1.4; margin: 0;
-}
-.auth-africa {
-  display: flex; flex-direction: column; align-items: center; gap: 3px;
-  position: relative; z-index: 1; margin-top: 4px;
-}
-#authAfricaCanvas {
-  display: block;
-  width: 90px;
-  height: 96px;
-  /* rendered at half physical size for sharpness */
-}
-.auth-africa-label {
-  font-size: 0.55rem; color: rgba(255,200,0,0.5);
-  letter-spacing: 0.12em; text-align: center;
-  font-family: 'Space Grotesk', monospace; text-transform: uppercase;
-}
-.auth-flags {
-  display: flex; gap: 7px; align-items: center; margin-top: 2px;
-}
-.auth-flags img {
-  width: 26px; height: 26px; border-radius: 3px;
-  box-shadow: 0 1px 4px rgba(0,0,0,0.4);
-}
-.auth-byline { display: none; }
+.auth-logo-big svg { width: 40px; height: 40px; fill: #00E676; }
+.auth-hero-band h1 { font-size: 2rem; font-weight: 800; color: #fff; position: relative; z-index: 1; }
+.auth-hero-band p { color: rgba(255,255,255,0.75); font-size: 0.95rem; max-width: 260px; position: relative; z-index: 1; }
+.auth-flags { display: flex; gap: 6px; position: relative; z-index: 1; font-size: 1.5rem; }
 
-/* form zone — no card, no panel, same dark background */
 .auth-body {
-  flex: 1;
-  padding: 1.5rem 24px calc(2rem + env(safe-area-inset-bottom, 0px));
-  display: flex; flex-direction: column; gap: 14px;
-  background: transparent;
-  position: relative; z-index: 2;
+  flex: 1; padding: 1.5rem max(20px, env(safe-area-inset-left, 0px)) 1.5rem;
+  display: flex; flex-direction: column; gap: 12px; background: var(--surface);
+  border-radius: 24px 24px 0 0; margin-top: -20px; position: relative; z-index: 2;
+  border-top: 4px solid #1565C0;
+  box-shadow: 0 -4px 24px rgba(21,101,192,0.15);
 }
-.auth-body h2 {
-  font-size: 1.4rem; font-weight: 700; color: #fff;
-}
-.auth-body h2 + p {
-  font-size: 0.82rem; color: rgba(255,255,255,0.4); margin-top: -8px;
-}
+.auth-body h2 { font-size: 1.1rem; font-weight: 700; color: var(--fg); margin-bottom: 2px; }
 .auth-form { display: flex; flex-direction: column; gap: 12px; }
+.auth-divider { display: flex; align-items: center; gap: 12px; color: var(--fg-muted); font-size: 0.8rem; margin: 2px 0; }
+.auth-divider::before, .auth-divider::after { content: ""; flex: 1; height: 1px; background: var(--border); }
+.auth-footer { text-align: center; font-size: 0.85rem; color: var(--fg-muted); padding-bottom: 0.5rem; }
+.auth-footer a { color: var(--blue); font-weight: 600; cursor: pointer; }
 
-/* dark-theme inputs */
-.auth-body .form-group label {
-  color: rgba(255,255,255,0.7); font-size: 0.8rem; font-weight: 600;
-}
-.auth-body .form-input {
-  background: rgba(255,255,255,0.07);
-  border: 1.5px solid rgba(255,255,255,0.1);
-  color: #fff; border-radius: 12px;
-}
-.auth-body .form-input::placeholder { color: rgba(255,255,255,0.28); }
-.auth-body .form-input:focus {
-  border-color: #00D97E;
-  background: rgba(255,255,255,0.1);
-  box-shadow: 0 0 0 3px rgba(0,217,126,0.12);
-  outline: none;
-}
-/* teal CTA button */
-.auth-body .btn-primary {
-  background: #00D97E; color: #071020;
-  font-size: 1rem; font-weight: 700;
-  padding: 1rem; border-radius: 14px;
-  box-shadow: 0 4px 20px rgba(0,217,126,0.4);
-  border: none;
-}
-.auth-body .btn-primary:hover { background: #00F090; }
-
-.auth-divider {
-  display: flex; align-items: center; gap: 10px;
-  color: rgba(255,255,255,0.28); font-size: 0.73rem;
-}
-.auth-divider::before, .auth-divider::after {
-  content: ""; flex: 1; height: 1px; background: rgba(255,255,255,0.1);
-}
-.auth-footer { text-align: center; font-size: 0.82rem; color: rgba(255,255,255,0.4); }
-.auth-footer a { color: #00D97E; font-weight: 600; cursor: pointer; }
-
-.social-btns { display: flex; gap: 10px; }
-.btn-google, .btn-apple {
+.social-btns { display: flex; gap: 10px; margin-bottom: 2px; }
+.btn-google {
   flex: 1; display: flex; align-items: center; justify-content: center; gap: 8px;
-  background: rgba(255,255,255,0.07); border: 1.5px solid rgba(255,255,255,0.12);
-  border-radius: 12px; padding: 0.65rem 0.5rem; cursor: pointer;
-  font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 0.82rem; color: #fff;
-  transition: background 0.15s;
+  background: var(--surface); border: 2px solid #DADCE0;
+  border-radius: 10px; padding: 0.55rem 0.5rem; cursor: pointer;
+  font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 0.8rem; color: var(--fg);
+  transition: border-color 0.15s, box-shadow 0.15s;
 }
-.btn-google:hover, .btn-apple:hover { background: rgba(255,255,255,0.12); }
+.btn-google:hover { border-color: #4285F4; box-shadow: 0 2px 10px rgba(66,133,244,0.15); }
+.btn-apple {
+  flex: 1; display: flex; align-items: center; justify-content: center; gap: 8px;
+  background: #111; border: 2px solid #111;
+  border-radius: 10px; padding: 0.55rem 0.5rem; cursor: pointer;
+  font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 0.8rem; color: #fff;
+}
 
 /* METERS SCREEN */
 .meter-card {
@@ -568,17 +461,12 @@ body::before {
         <svg viewBox="0 0 24 24"><polygon points="13,2 3,14 12,14 11,22 21,10 12,10"/></svg>
       </div>
       <h1>VoltPay</h1>
-      <p class="slogan">Keep the lights on — from anywhere in the world.</p>
-      <div class="auth-africa">
-        <canvas id="authAfricaCanvas"></canvas>
-        <p class="auth-africa-label">Truly Pan-African</p>
-      </div>
-      <p class="auth-byline">by Metriq Technologies</p>
+      <p style="font-size:1.05rem;font-weight:600;color:rgba(255,255,255,0.92);line-height:1.4">Keep the lights on &mdash;<br>from anywhere in the world.</p>
+      <div class="auth-flags">&#127479;&#127484;&#160;&#127482;&#127468;&#160;&#127472;&#127466;&#160;&#127481;&#127487;&#160;&#127464;&#127465;</div>
     </div>
 
     <div class="auth-body">
-      <h2>Welcome back!</h2>
-      <p>Sign in to your account</p>
+      <h2>Sign in to your account</h2>
 
       <div class="social-btns">
         <button class="btn-google" onclick="goToApp()">
@@ -605,64 +493,7 @@ body::before {
         <button class="btn-primary" onclick="handleLogin()">Sign in &#8594;</button>
       </div>
 
-      <div class="auth-footer">Don't have an account? <a onclick="showScreen('screen-register')">Create one free</a></div>
-    </div>
-  </div>
-</div>
-
-<!-- REGISTER SCREEN -->
-<div id="screen-register" class="screen">
-  <div class="auth-screen">
-    <div class="auth-hero-band" style="flex:0 0 auto;padding:2rem max(24px,env(safe-area-inset-left,0px)) 2.6rem">
-      <div class="auth-logo-big">
-        <svg viewBox="0 0 24 24"><polygon points="13,2 3,14 12,14 11,22 21,10 12,10"/></svg>
-      </div>
-      <h1>VoltPay</h1>
-      <p class="slogan" style="font-size:0.85rem">Create your free account</p>
-      <p class="auth-byline">by Metriq Technologies</p>
-    </div>
-    <div class="auth-body" style="flex:1;overflow-y:auto">
-      <h2>Personal information</h2>
-      <div class="auth-form" style="gap:10px">
-        <div style="display:flex;gap:10px">
-          <div class="form-group" style="flex:1">
-            <label class="form-label">First name</label>
-            <input class="form-input" type="text" id="reg-first" placeholder="First">
-          </div>
-          <div class="form-group" style="flex:1">
-            <label class="form-label">Last name</label>
-            <input class="form-input" type="text" id="reg-last" placeholder="Last">
-          </div>
-        </div>
-        <div class="form-group">
-          <label class="form-label">Email address</label>
-          <input class="form-input" type="email" id="reg-email" placeholder="you@example.com">
-        </div>
-        <div class="form-group">
-          <label class="form-label">Phone number</label>
-          <input class="form-input" type="tel" id="reg-phone" placeholder="+1 780 XXX XXXX">
-        </div>
-        <div class="form-group">
-          <label class="form-label">Country of residence</label>
-          <select class="form-input" id="reg-country">
-            <option value="">Select your country…</option>
-            <option>Canada</option><option>United States</option><option>United Kingdom</option>
-            <option>Belgium</option><option>France</option><option>Germany</option>
-            <option>Netherlands</option><option>Australia</option><option>Rwanda</option><option>Other</option>
-          </select>
-        </div>
-        <div class="form-group">
-          <label class="form-label">Password</label>
-          <input class="form-input" type="password" id="reg-pass" placeholder="Min 8 characters">
-        </div>
-        <div class="form-group">
-          <label class="form-label">Confirm password</label>
-          <input class="form-input" type="password" id="reg-pass2" placeholder="Repeat password">
-        </div>
-        <p style="font-size:0.75rem;color:var(--fg-muted);line-height:1.5">By creating an account you agree to VoltPay's <span style="color:#1565C0;font-weight:600">Terms of Service</span> and <span style="color:#1565C0;font-weight:600">Privacy Policy</span>.</p>
-        <button class="btn-primary" onclick="handleRegister()">Create account &#8594;</button>
-      </div>
-      <div class="auth-footer">Already have an account? <a onclick="showScreen('screen-auth')">Sign in</a></div>
+      <div class="auth-footer">Don't have an account? <a onclick="goToApp()">Create one free</a></div>
     </div>
   </div>
 </div>
@@ -744,17 +575,6 @@ body::before {
         <div class="tx-amount">+15,000 RWF</div>
       </div>
     </div>
-  </div>
-
-  <!-- PWA Install Banner -->
-  <div id="install-banner" style="display:none; position:fixed; bottom:calc(68px + env(safe-area-inset-bottom,0px)); left:50%; transform:translateX(-50%); width:calc(100% - 24px); max-width:456px; background:linear-gradient(135deg,#0D2B8A,#1565C0); border-radius:14px; padding:12px 14px; align-items:center; gap:10px; z-index:50; box-shadow:0 8px 32px rgba(13,43,138,0.35); border:1.5px solid rgba(255,255,255,0.15);">
-    <div style="width:36px;height:36px;background:rgba(255,255,255,0.15);border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">⚡</div>
-    <div style="flex:1;min-width:0;">
-      <div style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:0.85rem;color:#fff;">Install VoltPay</div>
-      <div style="font-size:0.72rem;color:rgba(255,255,255,0.7);">Add to home screen for the best experience</div>
-    </div>
-    <button onclick="installApp()" style="background:#00C853;color:#0D2B8A;border:none;border-radius:8px;padding:6px 12px;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:0.78rem;cursor:pointer;white-space:nowrap;">Install</button>
-    <button onclick="dismissInstall()" style="background:none;border:none;color:rgba(255,255,255,0.6);font-size:1.1rem;cursor:pointer;padding:4px;line-height:1;">✕</button>
   </div>
 
   <nav class="bottom-nav">
@@ -881,19 +701,8 @@ body::before {
 
     <div class="form-group">
       <label class="form-label">Meter serial number</label>
-      <input class="form-input" type="text" placeholder="e.g. 11190261180491" id="add-serial" oninput="onSerialInput()">
+      <input class="form-input" type="text" placeholder="e.g. 12130262570038" id="add-serial" oninput="onSerialInput()">
     </div>
-
-    <details style="margin-bottom:0.75rem">
-      <summary style="font-size:0.82rem;color:var(--fg-muted);cursor:pointer;user-select:none;padding:0.4rem 0">
-        🔧 API credentials (required for Swiniot meters)
-      </summary>
-      <div style="display:flex;flex-direction:column;gap:8px;margin-top:8px">
-        <input class="form-input" type="text"     placeholder="API Account (e.g. 15875668974)" id="add-api-user"   oninput="onSerialInput()" style="font-size:0.85rem">
-        <input class="form-input" type="password" placeholder="API Password"                   id="add-api-pass"   oninput="onSerialInput()" style="font-size:0.85rem">
-        <input class="form-input" type="text" placeholder="Secret Key" id="add-api-secret" oninput="onSerialInput()" style="font-size:0.85rem" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
-      </div>
-    </details>
 
     <div class="verify-box" id="verify-box">
       <div class="verify-icon">&#10003;</div>
@@ -942,27 +751,27 @@ body::before {
   </div>
   <div class="scroll-content">
     <div class="settings-list">
-      <div class="settings-item" onclick="showScreen('screen-personal')">
+      <div class="settings-item">
         <div class="settings-icon"><svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
         <span class="settings-label">Personal details</span>
         <span class="settings-arrow"><svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg></span>
       </div>
-      <div class="settings-item" onclick="showScreen('screen-payment-methods')">
+      <div class="settings-item">
         <div class="settings-icon"><svg viewBox="0 0 24 24"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg></div>
         <span class="settings-label">Payment methods</span>
         <span class="settings-arrow"><svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg></span>
       </div>
-      <div class="settings-item" onclick="showScreen('screen-notifications')">
+      <div class="settings-item">
         <div class="settings-icon"><svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg></div>
         <span class="settings-label">Notifications</span>
         <span class="settings-arrow"><svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg></span>
       </div>
-      <div class="settings-item" onclick="showScreen('screen-security')">
+      <div class="settings-item">
         <div class="settings-icon"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
         <span class="settings-label">Security &amp; 2FA</span>
         <span class="settings-arrow"><svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg></span>
       </div>
-      <div class="settings-item" onclick="showScreen('screen-help')">
+      <div class="settings-item">
         <div class="settings-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></div>
         <span class="settings-label">Help &amp; support</span>
         <span class="settings-arrow"><svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg></span>
@@ -975,301 +784,6 @@ body::before {
     </div>
   </div>
 </div>
-
-<!-- PERSONAL DETAILS SCREEN -->
-<div id="screen-personal" class="screen">
-  <div class="topbar">
-    <button class="icon-btn" onclick="showScreen('screen-profile')" style="margin-left:-4px">
-      <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
-    </button>
-    <div class="logo" style="font-size:1rem">Personal Details</div>
-    <div style="width:36px"></div>
-  </div>
-  <div class="scroll-content" style="gap:1.2rem">
-    <div class="form-group">
-      <label class="form-label">Full name</label>
-      <input class="form-input" type="text" id="pd-name" placeholder="Your full name">
-    </div>
-    <div class="form-group">
-      <label class="form-label">Email address</label>
-      <input class="form-input" type="email" id="pd-email" placeholder="you@example.com">
-    </div>
-    <div class="form-group">
-      <label class="form-label">Phone number</label>
-      <input class="form-input" type="tel" id="pd-phone" placeholder="+1 780 XXX XXXX">
-    </div>
-    <div class="form-group">
-      <label class="form-label">Country of residence</label>
-      <select class="form-input" id="pd-country">
-        <option>Canada</option><option>United States</option><option>United Kingdom</option>
-        <option>Belgium</option><option>France</option><option>Germany</option>
-        <option>Netherlands</option><option>Australia</option><option>Rwanda</option><option>Other</option>
-      </select>
-    </div>
-    <div class="form-group">
-      <label class="form-label">Date of birth</label>
-      <input class="form-input" type="date" id="pd-dob">
-    </div>
-    <div class="form-group">
-      <label class="form-label">ID / Passport number (for KYC)</label>
-      <input class="form-input" type="text" id="pd-id" placeholder="Passport or national ID">
-    </div>
-    <button class="btn-primary" onclick="savePersonal()">Save changes</button>
-  </div>
-</div>
-
-<!-- PAYMENT METHODS SCREEN -->
-<div id="screen-payment-methods" class="screen">
-  <div class="topbar">
-    <button class="icon-btn" onclick="showScreen('screen-profile')" style="margin-left:-4px">
-      <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
-    </button>
-    <div class="logo" style="font-size:1rem">Payment Methods</div>
-    <div style="width:36px"></div>
-  </div>
-  <div class="scroll-content" style="gap:1.2rem">
-    <div class="section-label">Mobile Money</div>
-    <div class="meter-card" style="gap:10px">
-      <div class="form-group">
-        <label class="form-label">MTN MoMo number (Rwanda / Uganda)</label>
-        <input class="form-input" type="tel" id="pm-mtn" placeholder="+250 7XX XXX XXX">
-      </div>
-      <div class="form-group">
-        <label class="form-label">Airtel Money number</label>
-        <input class="form-input" type="tel" id="pm-airtel" placeholder="+250 7XX XXX XXX">
-      </div>
-      <div class="form-group">
-        <label class="form-label">M-Pesa number (Kenya / Tanzania / DRC)</label>
-        <input class="form-input" type="tel" id="pm-mpesa" placeholder="+254 7XX XXX XXX">
-      </div>
-    </div>
-    <div class="section-label">Card (International)</div>
-    <div class="meter-card" style="gap:10px">
-      <div class="form-group">
-        <label class="form-label">Cardholder name</label>
-        <input class="form-input" type="text" id="pm-card-name" placeholder="As on your card">
-      </div>
-      <div class="form-group">
-        <label class="form-label">Card number</label>
-        <input class="form-input" type="text" id="pm-card-num" placeholder="**** **** **** ****" maxlength="19">
-      </div>
-      <div style="display:flex;gap:10px">
-        <div class="form-group" style="flex:1">
-          <label class="form-label">Expiry</label>
-          <input class="form-input" type="text" placeholder="MM/YY" maxlength="5">
-        </div>
-        <div class="form-group" style="flex:1">
-          <label class="form-label">CVV</label>
-          <input class="form-input" type="password" placeholder="***" maxlength="4">
-        </div>
-      </div>
-    </div>
-    <button class="btn-primary">Save payment methods</button>
-    <p style="font-size:0.75rem;color:var(--fg-muted);text-align:center">Your card details are encrypted and never stored on our servers. Payments processed via PesaPal.</p>
-  </div>
-</div>
-
-<!-- NOTIFICATIONS SCREEN -->
-<div id="screen-notifications" class="screen">
-  <div class="topbar">
-    <button class="icon-btn" onclick="showScreen('screen-profile')" style="margin-left:-4px">
-      <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
-    </button>
-    <div class="logo" style="font-size:1rem">Notifications</div>
-    <div style="width:36px"></div>
-  </div>
-  <div class="scroll-content" style="gap:1rem">
-    <p style="font-size:0.85rem;color:var(--fg-muted)">Choose what you want to be notified about.</p>
-    <div class="meter-card" style="gap:0">
-      <div class="settings-item" style="justify-content:space-between">
-        <div>
-          <div style="font-weight:600;font-size:0.9rem">Recharge confirmed</div>
-          <div style="font-size:0.75rem;color:var(--fg-muted)">When a meter is successfully recharged</div>
-        </div>
-        <label class="toggle"><input type="checkbox" checked onchange="toggleNotif(this)"><span class="toggle-track"></span></label>
-      </div>
-      <div class="settings-item" style="justify-content:space-between">
-        <div>
-          <div style="font-weight:600;font-size:0.9rem">Payment receipt</div>
-          <div style="font-size:0.75rem;color:var(--fg-muted)">Email receipt after every payment</div>
-        </div>
-        <label class="toggle"><input type="checkbox" checked onchange="toggleNotif(this)"><span class="toggle-track"></span></label>
-      </div>
-      <div class="settings-item" style="justify-content:space-between">
-        <div>
-          <div style="font-weight:600;font-size:0.9rem">Low token alert</div>
-          <div style="font-size:0.75rem;color:var(--fg-muted)">Remind me when a meter runs low</div>
-        </div>
-        <label class="toggle"><input type="checkbox" onchange="toggleNotif(this)"><span class="toggle-track"></span></label>
-      </div>
-      <div class="settings-item" style="justify-content:space-between;border-bottom:none">
-        <div>
-          <div style="font-weight:600;font-size:0.9rem">Promotions &amp; offers</div>
-          <div style="font-size:0.75rem;color:var(--fg-muted)">News and special rates from VoltPay</div>
-        </div>
-        <label class="toggle"><input type="checkbox" onchange="toggleNotif(this)"><span class="toggle-track"></span></label>
-      </div>
-    </div>
-    <div class="section-label">Notify by</div>
-    <div class="meter-card" style="gap:0">
-      <div class="settings-item" style="justify-content:space-between">
-        <div style="font-weight:600;font-size:0.9rem">Push notification</div>
-        <label class="toggle"><input type="checkbox" checked onchange="toggleNotif(this)"><span class="toggle-track"></span></label>
-      </div>
-      <div class="settings-item" style="justify-content:space-between">
-        <div style="font-weight:600;font-size:0.9rem">Email</div>
-        <label class="toggle"><input type="checkbox" checked onchange="toggleNotif(this)"><span class="toggle-track"></span></label>
-      </div>
-      <div class="settings-item" style="justify-content:space-between;border-bottom:none">
-        <div style="font-weight:600;font-size:0.9rem">SMS</div>
-        <label class="toggle"><input type="checkbox" onchange="toggleNotif(this)"><span class="toggle-track"></span></label>
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- SECURITY SCREEN -->
-<div id="screen-security" class="screen">
-  <div class="topbar">
-    <button class="icon-btn" onclick="showScreen('screen-profile')" style="margin-left:-4px">
-      <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
-    </button>
-    <div class="logo" style="font-size:1rem">Security &amp; 2FA</div>
-    <div style="width:36px"></div>
-  </div>
-  <div class="scroll-content" style="gap:1.2rem">
-    <div class="verify-box show" style="background:var(--blue-dim);border-color:#1565C0">
-      <div class="verify-icon">&#128274;</div>
-      <div>
-        <div class="verify-title" style="color:#1565C0">Your account is protected</div>
-        <div class="verify-sub">Keep these settings up to date to protect your diaspora recharges.</div>
-      </div>
-    </div>
-    <div class="section-label">Password</div>
-    <div class="meter-card" style="gap:10px">
-      <div class="form-group">
-        <label class="form-label">Current password</label>
-        <input class="form-input" type="password" placeholder="&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;">
-      </div>
-      <div class="form-group">
-        <label class="form-label">New password</label>
-        <input class="form-input" type="password" placeholder="Min 8 characters">
-      </div>
-      <div class="form-group">
-        <label class="form-label">Confirm new password</label>
-        <input class="form-input" type="password" placeholder="Repeat new password">
-      </div>
-      <button class="btn-primary" style="margin-top:4px">Update password</button>
-    </div>
-    <div class="section-label">Two-factor authentication</div>
-    <div class="meter-card" style="gap:0">
-      <div class="settings-item" style="justify-content:space-between">
-        <div>
-          <div style="font-weight:600;font-size:0.9rem">SMS code on login</div>
-          <div style="font-size:0.75rem;color:var(--fg-muted)">Receive a code by text message</div>
-        </div>
-        <label class="toggle"><input type="checkbox" checked><span class="toggle-track"></span></label>
-      </div>
-      <div class="settings-item" style="justify-content:space-between;border-bottom:none">
-        <div>
-          <div style="font-weight:600;font-size:0.9rem">Authenticator app</div>
-          <div style="font-size:0.75rem;color:var(--fg-muted)">Google Authenticator or similar</div>
-        </div>
-        <label class="toggle"><input type="checkbox"><span class="toggle-track"></span></label>
-      </div>
-    </div>
-    <div class="section-label">Recharge PIN</div>
-    <div class="meter-card" style="gap:10px">
-      <p style="font-size:0.82rem;color:var(--fg-muted)">Set a 4-digit PIN required to approve any recharge over 50,000 RWF equivalent.</p>
-      <div class="form-group">
-        <label class="form-label">Set recharge PIN</label>
-        <input class="form-input" type="password" placeholder="4 digits" maxlength="4" inputmode="numeric">
-      </div>
-      <button class="btn-primary">Save PIN</button>
-    </div>
-  </div>
-</div>
-
-<!-- HELP SCREEN -->
-<div id="screen-help" class="screen">
-  <div class="topbar">
-    <button class="icon-btn" onclick="showScreen('screen-profile')" style="margin-left:-4px">
-      <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
-    </button>
-    <div class="logo" style="font-size:1rem">Help &amp; Support</div>
-    <div style="width:36px"></div>
-  </div>
-  <div class="scroll-content" style="gap:1rem">
-    <div class="balance-card" style="padding:1.2rem">
-      <div style="font-size:0.8rem;opacity:0.7;margin-bottom:4px">Need help?</div>
-      <div style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:1.1rem">We're here 24/7</div>
-      <div style="font-size:0.82rem;opacity:0.75;margin-top:4px">Average response time: under 2 hours</div>
-    </div>
-    <div class="section-label">Contact us</div>
-    <div class="meter-card" style="gap:0">
-      <div class="settings-item">
-        <div class="settings-icon"><svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
-        <div style="flex:1">
-          <div class="settings-label">Email support</div>
-          <div style="font-size:0.75rem;color:var(--fg-muted)">support@voltpay.africa</div>
-        </div>
-      </div>
-      <div class="settings-item">
-        <div class="settings-icon"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.44 2 2 0 0 1 3.59 1.25h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.81a16 16 0 0 0 6.29 6.29l.91-.91a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div>
-        <div style="flex:1">
-          <div class="settings-label">WhatsApp</div>
-          <div style="font-size:0.75rem;color:var(--fg-muted)">+1 (780) XXX-XXXX</div>
-        </div>
-      </div>
-      <div class="settings-item" style="border-bottom:none">
-        <div class="settings-icon"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
-        <div style="flex:1">
-          <div class="settings-label">Live chat</div>
-          <div style="font-size:0.75rem;color:var(--fg-muted)">Start a chat session</div>
-        </div>
-      </div>
-    </div>
-    <div class="section-label">FAQs</div>
-    <div class="meter-card" style="gap:0">
-      <div class="settings-item" style="cursor:pointer" onclick="this.nextElementSibling.style.display=this.nextElementSibling.style.display==='block'?'none':'block'">
-        <span class="settings-label">How do I add a meter?</span>
-        <span class="settings-arrow"><svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg></span>
-      </div>
-      <div style="display:none;padding:0 0 0.8rem;font-size:0.82rem;color:var(--fg-muted);line-height:1.6">Go to My Meters, tap the + button, select the country, enter the serial number on the meter label, verify it, give it a nickname and save.</div>
-      <div class="settings-item" style="cursor:pointer" onclick="this.nextElementSibling.style.display=this.nextElementSibling.style.display==='block'?'none':'block'">
-        <span class="settings-label">Which countries are supported?</span>
-        <span class="settings-arrow"><svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg></span>
-      </div>
-      <div style="display:none;padding:0 0 0.8rem;font-size:0.82rem;color:var(--fg-muted);line-height:1.6">Rwanda, Uganda, Kenya, Tanzania and DR Congo. More countries coming soon.</div>
-      <div class="settings-item" style="cursor:pointer" onclick="this.nextElementSibling.style.display=this.nextElementSibling.style.display==='block'?'none':'block'">
-        <span class="settings-label">How long does a recharge take?</span>
-        <span class="settings-arrow"><svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg></span>
-      </div>
-      <div style="display:none;padding:0 0 0.8rem;font-size:0.82rem;color:var(--fg-muted);line-height:1.6">Mobile Money recharges are instant. Card payments via PesaPal can take 1-3 minutes.</div>
-      <div class="settings-item" style="border-bottom:none;cursor:pointer" onclick="this.nextElementSibling.style.display=this.nextElementSibling.style.display==='block'?'none':'block'">
-        <span class="settings-label">Is my payment secure?</span>
-        <span class="settings-arrow"><svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg></span>
-      </div>
-      <div style="display:none;padding:0 0 0.8rem;font-size:0.82rem;color:var(--fg-muted);line-height:1.6">Yes. All transactions are encrypted. Card payments go through PesaPal (PCI-DSS certified). We never store your card details.</div>
-    </div>
-  </div>
-</div>
-
-<!-- Toggle CSS -->
-<style>
-.toggle { position: relative; display: inline-block; width: 44px; height: 24px; flex-shrink: 0; }
-.toggle input { opacity: 0; width: 0; height: 0; }
-.toggle-track {
-  position: absolute; inset: 0; background: var(--border); border-radius: 24px;
-  cursor: pointer; transition: background 0.2s;
-}
-.toggle-track::before {
-  content: ""; position: absolute; height: 18px; width: 18px; left: 3px; bottom: 3px;
-  background: white; border-radius: 50%; transition: transform 0.2s;
-}
-.toggle input:checked + .toggle-track { background: #00C853; }
-.toggle input:checked + .toggle-track::before { transform: translateX(20px); }
-</style>
 
 <!-- SUCCESS MODAL -->
 <div class="modal-overlay" id="success-modal">
@@ -1292,140 +806,17 @@ body::before {
 </div>
 
 <script>
-// ── PWA INSTALL PROMPT ──
-let deferredInstallPrompt = null;
-window.addEventListener('beforeinstallprompt', (e) => {
-  e.preventDefault();
-  deferredInstallPrompt = e;
-  // Show install banner after 3 seconds if not already installed
-  setTimeout(() => {
-    const banner = document.getElementById('install-banner');
-    if (banner && !window.matchMedia('(display-mode: standalone)').matches) {
-      banner.style.display = 'flex';
-    }
-  }, 3000);
-});
-function installApp() {
-  if (deferredInstallPrompt) {
-    deferredInstallPrompt.prompt();
-    deferredInstallPrompt.userChoice.then(() => {
-      deferredInstallPrompt = null;
-      document.getElementById('install-banner').style.display = 'none';
-    });
-  }
-}
-function dismissInstall() {
-  document.getElementById('install-banner').style.display = 'none';
-  try { localStorage.setItem('vp_install_dismissed', '1'); } catch(e) {}
-}
-
 // ── SUPABASE ──
 const SUPABASE_URL = 'https://odoesozpxyqetryrdejs.supabase.co';
 const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9kb2Vzb3pweHlxZXRyeXJkZWpzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQ0ODQ0NDgsImV4cCI6MjExMDA2MDQ0OH0.6y28lCkGGiupvR_Dk13g_lUn8EMq8axVNmbeHv86qwU';
-let sb;
-try { sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY); } catch(e) { console.error('Supabase init failed', e); }
+const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
-// ── METER STORE (Supabase-first, localStorage fallback) ──
-let _metersCache = null; // in-memory cache for this session
-
-function _lsGetMeters() {
+// ── METER STORE (localStorage) ──
+function getMeters() {
   try { return JSON.parse(localStorage.getItem('vp_meters') || '[]'); } catch(e) { return []; }
 }
-function _lsSaveMeters(m) {
-  try { localStorage.setItem('vp_meters', JSON.stringify(m)); } catch(e) {}
-}
-
-function getCurrentUserId() {
-  // Sync accessor — relies on currentUser set by goToApp
-  return window._currentUserId || null;
-}
-
-async function loadMetersFromSupabase() {
-  if (!sb) return null;
-  try {
-    const { data: { session } } = await sb.auth.getSession();
-    if (!session) return null;
-    const uid = session.user.id;
-    window._currentUserId = uid;
-    const { data, error } = await sb.from('meters').select('*').eq('user_id', uid).order('created_at');
-    if (error) { console.warn('Supabase meters load error', error); return null; }
-    // Map DB columns to app object shape
-    return (data || []).map(r => ({
-      serial:    r.serial,
-      nickname:  r.nickname,
-      country:   r.country,
-      flag:      r.flag,
-      currency:  r.currency,
-      util:      r.util,
-      addedAt:   r.created_at,
-      apiUser:   r.apiuser,
-      apiPass:   r.apipass,
-      apiSecret: r.apisecret,
-      _dbId:     r.id
-    }));
-  } catch(e) { console.warn('loadMetersFromSupabase exception', e); return null; }
-}
-
-function getMeters() {
-  // Sync read — returns cache or localStorage
-  if (_metersCache !== null) return _metersCache;
-  return _lsGetMeters();
-}
-
-async function getMetersAsync() {
-  // Async read — tries Supabase first
-  const remote = await loadMetersFromSupabase();
-  if (remote !== null) {
-    _metersCache = remote;
-    _lsSaveMeters(remote); // keep local in sync
-    return remote;
-  }
-  return _lsGetMeters();
-}
-
 function saveMeters(m) {
-  // Sync local save — used for in-place array mutations
-  _metersCache = m;
-  _lsSaveMeters(m);
-}
-
-async function addMeterToSupabase(meterObj) {
-  if (!sb) return false;
-  try {
-    const { data: { session } } = await sb.auth.getSession();
-    if (!session) return false;
-    const uid = session.user.id;
-    window._currentUserId = uid;
-    const row = {
-      user_id:    uid,
-      serial:     meterObj.serial,
-      nickname:   meterObj.nickname,
-      country:    meterObj.country,
-      flag:       meterObj.flag,
-      currency:   meterObj.currency,
-      util:       meterObj.util,
-      apiuser:   meterObj.apiUser,
-      apipass:   meterObj.apiPass,
-      apisecret: meterObj.apiSecret
-    };
-    const { error } = await sb.from('meters').insert(row);
-    if (error) { console.warn('Supabase meter insert error', error); return false; }
-    _metersCache = null; // invalidate cache so next load re-fetches
-    return true;
-  } catch(e) { console.warn('addMeterToSupabase exception', e); return false; }
-}
-
-async function deleteMeterFromSupabase(serial) {
-  if (!sb) return false;
-  try {
-    const { data: { session } } = await sb.auth.getSession();
-    if (!session) return false;
-    const uid = session.user.id;
-    const { error } = await sb.from('meters').delete().eq('user_id', uid).eq('serial', serial);
-    if (error) { console.warn('Supabase meter delete error', error); return false; }
-    _metersCache = null;
-    return true;
-  } catch(e) { console.warn('deleteMeterFromSupabase exception', e); return false; }
+  try { localStorage.setItem('vp_meters', JSON.stringify(m)); } catch(e) {}
 }
 
 // Country configs
@@ -1474,114 +865,10 @@ const COUNTRIES = {
   }
 };
 
-// ── BINARY AFRICA CANVAS ──
-(function() {
-  const OUTLINE = [
-    [53.2,9.6],[70.6,12.2],[90.4,5.2],[106.9,4.8],[121.3,3.5],[135.2,20.0],
-    [162.7,22.6],[184.6,28.3],[204.9,30.5],[215.1,29.6],[225.6,37.0],
-    [254.8,110.6],[262.0,115.4],[272.5,116.7],[288.6,115.4],[295.4,115.8],
-    [294.9,124.1],[291.5,135.0],[281.0,156.7],[264.1,172.8],[253.9,176.3],
-    [248.9,207.2],[246.3,213.3],[248.9,230.7],[229.4,241.6],[226.9,252.5],
-    [228.2,272.1],[226.1,278.6],[217.2,295.6],[204.9,302.6],[196.1,309.1],
-    [172.0,315.2],[156.3,315.2],[153.8,309.1],[147.9,293.4],[141.5,261.2],
-    [131.0,239.5],[128.9,228.6],[128.0,187.2],[117.9,169.8],[114.9,158.5],
-    [99.3,148.0],[92.5,137.1],[89.6,137.6],[83.2,138.9],[76.1,141.5],
-    [64.6,143.2],[56.2,143.7],[46.5,144.1],[42.7,145.4],[33.8,135.4],
-    [22.4,128.4],[14.8,119.7],[7.6,111.5],[4.2,101.4],[6.3,95.8],
-    [10.1,78.4],[21.1,63.1],[41.4,44.8],[41.4,32.7],[53.2,9.6],
-  ];
-  const MADAGASCAR = [
-    [288.6,218.1],[291.5,230.7],[291.5,239.5],[289.4,248.2],[283.9,261.2],
-    [280.1,269.9],[279.3,276.9],[268.3,276.9],[260.7,272.1],[263.2,265.6],
-    [264.1,252.5],[265.4,241.6],[266.2,232.9],[265.8,226.4],[268.3,219.9],
-    [278.9,217.7],[288.6,218.1],
-  ];
-  function pip(px, py, poly) {
-    let inside = false;
-    for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
-      const xi = poly[i][0], yi = poly[i][1], xj = poly[j][0], yj = poly[j][1];
-      if (((yi > py) !== (yj > py)) && (px < (xj - xi) * (py - yi) / (yj - yi) + xi)) inside = !inside;
-    }
-    return inside;
-  }
-  function initAfricaCanvas() {
-    const canvas = document.getElementById('authAfricaCanvas');
-    if (!canvas) return;
-    // Fit nicely between slogan and form — small but clear
-    const BASE_W = 300, BASE_H = 320;
-    const SCALE = 2; // physical pixels per logical
-    const DISPLAY = 90; // display px wide
-    const displayH = Math.round(DISPLAY * BASE_H / BASE_W);
-    canvas.style.width  = DISPLAY + 'px';
-    canvas.style.height = displayH + 'px';
-    const W = DISPLAY * SCALE, H = displayH * SCALE;
-    canvas.width  = W;
-    canvas.height = H;
-    const ctx = canvas.getContext('2d');
-    const COLS = 34, ROWS = Math.round(COLS * BASE_H / BASE_W);
-    const CW = W / COLS, CH = H / ROWS;
-    const scaleX = BASE_W / COLS, scaleY = BASE_H / ROWS;
-    const cells = [];
-    for (let r = 0; r < ROWS; r++) {
-      cells[r] = [];
-      for (let c = 0; c < COLS; c++) {
-        const px = (c + 0.5) * scaleX, py = (r + 0.5) * scaleY;
-        cells[r][c] = {
-          inside: pip(px, py, OUTLINE) || pip(px, py, MADAGASCAR),
-          ch: Math.random() < 0.5 ? '0' : '1',
-          timer: Math.random() * 60,
-          phase: Math.random() * Math.PI * 2,
-        };
-      }
-    }
-    let frame = 0;
-    function draw() {
-      ctx.clearRect(0, 0, W, H);
-      ctx.font = `bold ${Math.round(CW * 0.75)}px 'Courier New', monospace`;
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-      for (let r = 0; r < ROWS; r++) {
-        for (let c = 0; c < COLS; c++) {
-          const cell = cells[r][c];
-          const x = (c + 0.5) * CW, y = (r + 0.5) * CH;
-          if (cell.inside) {
-            ctx.globalAlpha = 0.55 + 0.45 * Math.sin(frame * 0.04 + cell.phase);
-            ctx.fillStyle = '#FFD700';
-            cell.timer--;
-            if (cell.timer <= 0) { cell.ch = cell.ch === '0' ? '1' : '0'; cell.timer = 20 + Math.random() * 90; }
-          } else {
-            ctx.globalAlpha = 1;
-            ctx.fillStyle = 'rgba(255,200,0,0.05)';
-          }
-          ctx.fillText(cell.ch, x, y);
-        }
-      }
-      ctx.globalAlpha = 1;
-      frame++;
-      requestAnimationFrame(draw);
-    }
-    draw();
-  }
-  window.initAfricaCanvas = initAfricaCanvas;
-})();
-
 // ── INIT ──
 window.addEventListener('DOMContentLoaded', async () => {
-  // Init Africa canvas after a tick so the screen has real dimensions
-  setTimeout(() => {
-    if (window.initAfricaCanvas && !window._africaCanvasRunning) {
-      window._africaCanvasRunning = true;
-      window.initAfricaCanvas();
-    }
-  }, 300);
-  if (sb) {
-    const { data: { session } } = await sb.auth.getSession();
-    if (session) {
-      await goToApp(session.user); // goToApp loads Supabase meters and renders
-      return;
-    }
-  }
-  // Not logged in — just render from localStorage (empty on first visit)
+  const { data: { session } } = await sb.auth.getSession();
+  if (session) goToApp(session.user);
   renderMetersScreen();
   renderHomeMeters();
 });
@@ -1609,24 +896,17 @@ async function handleSignOut() {
   showScreen('screen-auth');
 }
 
-async function goToApp(user) {
+function goToApp(user) {
   if (user) {
-    window._currentUserId = user.id;
     const name = user.user_metadata?.full_name || user.email || 'User';
     const initials = name.split(' ').map(w => w[0]).join('').substring(0,2).toUpperCase();
     document.getElementById('profile-avatar').textContent = initials;
     document.getElementById('profile-name').textContent = name;
     document.getElementById('profile-email').textContent = user.email || '';
   }
-  showScreen('screen-home');
-  // Load meters from Supabase, then refresh UI
-  const remote = await loadMetersFromSupabase();
-  if (remote !== null) {
-    _metersCache = remote;
-    _lsSaveMeters(remote);
-  }
   renderHomeMeters();
   renderMetersScreen();
+  showScreen('screen-home');
 }
 
 // ── NAVIGATION ──
@@ -1637,10 +917,6 @@ function showScreen(id) {
   if (id === 'screen-meters') renderMetersScreen();
   if (id === 'screen-home') renderHomeMeters();
   if (id === 'screen-recharge') renderRechargeSelect();
-  if ((id === 'screen-auth' || id === 'screen-register') && window.initAfricaCanvas && !window._africaCanvasRunning) {
-    window._africaCanvasRunning = true;
-    window.initAfricaCanvas();
-  }
 }
 
 function showTab(tab, el) {
@@ -1753,10 +1029,13 @@ async function showSuccess() {
   btn.disabled = true;
 
   try {
-    // Real Swiniot depositPower call
-    await swiniotDeposit(meter, amount);
-    {
-      const data = { success: true };
+    const res = await fetch('https://node-red-railway-template-production-49cab2ca.up.railway.app/api/recharge', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ meter: meter.serial, amount, method, country: meter.country })
+    });
+    const data = await res.json();
+    if (data.success) {
       const now = new Date();
       document.getElementById('success-amount').textContent =
         Number(amount).toLocaleString() + ' ' + c.currency;
@@ -1772,9 +1051,11 @@ async function showSuccess() {
       document.getElementById('success-desc').textContent =
         (meter.nickname || meter.serial) + ' has been recharged successfully.';
       document.getElementById('success-modal').classList.add('open');
+    } else {
+      alert('Recharge failed. Please try again.');
     }
   } catch(e) {
-    alert('Recharge failed: ' + (e.message || 'Please try again.'));
+    alert('Connection error. Please try again.');
   } finally {
     btn.textContent = 'Pay & Recharge →';
     btn.disabled = false;
@@ -1801,7 +1082,7 @@ function selectCountry(el) {
   onSerialInput();
 }
 
-async function onSerialInput() {
+function onSerialInput() {
   const serial = document.getElementById('add-serial').value.trim();
   const btn    = document.getElementById('add-meter-btn');
   const vBox   = document.getElementById('verify-box');
@@ -1814,42 +1095,32 @@ async function onSerialInput() {
   btn.disabled = true;
   btn.textContent = 'Verify & Add Meter';
 
-  const apiUser   = (document.getElementById('add-api-user')   || {}).value?.trim() || '';
-  const apiPass   = (document.getElementById('add-api-pass')   || {}).value?.trim() || '';
-  const apiSecret = (document.getElementById('add-api-secret') || {}).value?.trim() || '';
-  if (serial.length >= 8 && selectedCountry && apiUser && apiPass && apiSecret) {
+  if (serial.length >= 8 && selectedCountry) {
+    // Simulate verification (replace with real API call when Zhongyi API is available)
     btn.innerHTML = '<span class="spinner"></span>Verifying...';
     btn.disabled = true;
-    // Clear token cache so stale token doesn't cause "secret key error"
-    _swCache.token = null; _swCache.expires = 0;
-    const tempMeter = { serial, apiUser, apiPass, apiSecret };
-    try {
-      // First bind (registers meter to account if not already)
-      await swiniotBind(tempMeter);
-      // Then query live detail
-      const detail = await swiniotMeterDetail(tempMeter);
-      document.getElementById('verify-owner').textContent =
-        'Balance: ' + (detail.leftDegree ?? '—') + ' kWh | ' + (detail.meterOn ? '🟢 On' : '🔴 Off');
-      document.getElementById('verify-util').textContent =
-        'Country: ' + selectedCountry.name + ' | Signal: ' + (detail.signalIntensity ?? '—') + ' dBm';
-      vBox.className = 'verify-box show';
-      nGroup.style.display = 'flex';
-      btn.textContent = 'Add Meter';
-      btn.disabled = false;
-      // Store creds on the DOM so saveMeter() can read them
-      btn.dataset.apiUser   = apiUser;
-      btn.dataset.apiPass   = apiPass;
-      btn.dataset.apiSecret = apiSecret;
-    } catch(err) {
-      eBox.textContent = 'Meter not found or API error: ' + (err.message || err);
-      eBox.className = 'error-box show';
-      btn.textContent = 'Verify & Add Meter';
-      btn.disabled = true;
-    }
+    setTimeout(() => {
+      // Mock: serials starting with 9999 fail
+      if (serial.startsWith('9999')) {
+        eBox.textContent = 'Meter not found. Please check the serial number and try again.';
+        eBox.className = 'error-box show';
+        btn.textContent = 'Verify & Add Meter';
+        btn.disabled = true;
+      } else {
+        // Mock owner name from serial
+        const mockOwner = 'Verified meter (' + selectedCountry.util + ')';
+        document.getElementById('verify-owner').textContent = 'Utility: ' + selectedCountry.util;
+        document.getElementById('verify-util').textContent = 'Country: ' + selectedCountry.name + ' | Currency: ' + selectedCountry.currency;
+        vBox.className = 'verify-box show';
+        nGroup.style.display = 'flex';
+        btn.textContent = 'Add Meter';
+        btn.disabled = false;
+      }
+    }, 1000);
   }
 }
 
-async function saveMeter() {
+function saveMeter() {
   const serial   = document.getElementById('add-serial').value.trim();
   const nickname = document.getElementById('add-nickname').value.trim();
   if (!serial || !selectedCountry) return;
@@ -1867,48 +1138,21 @@ async function saveMeter() {
     return;
   }
 
-  const addBtn = document.getElementById('add-meter-btn');
-  const addBtn2 = document.getElementById('add-meter-btn');
-  addBtn2.disabled = true;
-  addBtn2.innerHTML = '<span class="spinner"></span>Saving...';
-
-  const newMeter = {
+  meters.push({
     serial,
-    nickname:  nickname || serial,
-    country:   selectedCountry.name,
-    flag:      selectedCountry.flag,
-    currency:  selectedCountry.currency,
-    util:      selectedCountry.util,
-    addedAt:   new Date().toISOString(),
-    apiUser:   addBtn.dataset.apiUser   || '',
-    apiPass:   addBtn.dataset.apiPass   || '',
-    apiSecret: addBtn.dataset.apiSecret || ''
-  };
-
-  // Save to Supabase (primary) and localStorage (fallback)
-  const savedRemote = await addMeterToSupabase(newMeter);
-  if (!savedRemote) {
-    // Fallback: save locally
-    meters.push(newMeter);
-    saveMeters(meters);
-  }
-  // Reload from Supabase to get fresh list (or refresh local cache)
-  const refreshed = await loadMetersFromSupabase();
-  if (refreshed !== null) {
-    _metersCache = refreshed;
-    _lsSaveMeters(refreshed);
-  }
-
-  addBtn2.disabled = false;
-  addBtn2.textContent = 'Add Meter';
+    nickname: nickname || serial,
+    country:  selectedCountry.name,
+    flag:     selectedCountry.flag,
+    currency: selectedCountry.currency,
+    util:     selectedCountry.util,
+    addedAt:  new Date().toISOString()
+  });
+  saveMeters(meters);
 
   // Reset form
   selectedCountry = null;
   document.getElementById('add-serial').value = '';
   document.getElementById('add-nickname').value = '';
-  ['add-api-user','add-api-pass','add-api-secret'].forEach(id => {
-    const el = document.getElementById(id); if (el) el.value = '';
-  });
   document.querySelectorAll('.country-opt').forEach(o => o.classList.remove('selected'));
   document.getElementById('verify-box').className = 'verify-box';
   document.getElementById('nickname-group').style.display = 'none';
@@ -1920,9 +1164,8 @@ async function saveMeter() {
 }
 
 // ── METERS LIST ──
-async function renderMetersScreen() {
-  // Try Supabase first (async), fall back to cache/localStorage
-  const meters = await getMetersAsync();
+function renderMetersScreen() {
+  const meters = getMeters();
   const el = document.getElementById('meters-list');
 
   if (meters.length === 0) {
@@ -1953,9 +1196,9 @@ async function renderMetersScreen() {
         '</span>' +
       '</div>' +
       '<div class="meter-card-row">' +
-        '<div class="meter-stat"><div class="meter-stat-label">Balance</div><div class="meter-stat-value" id="bal-' + i + '">— kWh</div></div>' +
+        '<div class="meter-stat"><div class="meter-stat-label">Currency</div><div class="meter-stat-value">' + (c.currency || 'RWF') + '</div></div>' +
         '<div class="meter-stat"><div class="meter-stat-label">Added</div><div class="meter-stat-value">' + new Date(m.addedAt).toLocaleDateString([],{month:'short',day:'numeric'}) + '</div></div>' +
-        '<div class="meter-stat"><div class="meter-stat-label">Power</div><div class="meter-stat-value" id="pwr-' + i + '">—</div></div>' +
+        '<div class="meter-stat"><div class="meter-stat-label">Status</div><div class="meter-stat-value" style="color:var(--accent)">Active</div></div>' +
       '</div>' +
       '<div style="display:flex;gap:8px">' +
         '<button class="btn-primary" style="font-size:0.9rem;padding:0.7rem" onclick="rechargeThisMeter(' + i + ')">Recharge now</button>' +
@@ -1964,20 +1207,6 @@ async function renderMetersScreen() {
     '</div>';
   }).join('') +
   '<button class="btn-secondary" onclick="showScreen(\'screen-add-meter\')">+ Add another meter</button>';
-
-  // Fetch live balance for each meter asynchronously
-  meters.forEach((m, i) => {
-    if (!m.apiUser) return;
-    swiniotMeterDetail(m).then(detail => {
-      const balEl = document.getElementById('bal-' + i);
-      const pwrEl = document.getElementById('pwr-' + i);
-      if (balEl) balEl.textContent = (detail.leftDegree ?? '—') + ' kWh';
-      if (pwrEl) {
-        pwrEl.textContent = detail.meterOn ? '🟢 On' : '🔴 Off';
-        pwrEl.style.color = detail.meterOn ? 'var(--accent)' : 'var(--red)';
-      }
-    }).catch(() => {});
-  });
 }
 
 function rechargeThisMeter(idx) {
@@ -1987,125 +1216,16 @@ function rechargeThisMeter(idx) {
   }, 50);
 }
 
-async function removeMeter(idx) {
+function removeMeter(idx) {
   if (!confirm('Remove this meter from your list?')) return;
   const meters = getMeters();
-  const removed = meters[idx];
-  if (removed) {
-    // Delete from Supabase
-    await deleteMeterFromSupabase(removed.serial);
-  }
   meters.splice(idx, 1);
   saveMeters(meters);
   renderMetersScreen();
   renderHomeMeters();
 }
 
-// ── SWINIOT API ──────────────────────────────────────────────────────────────
-const SWINIOT_BASE = 'https://api.swiniot.com';
-// Token cache: { token, expires }
-const _swCache = { token: null, expires: 0 };
-
-async function swiniotToken(username, password, secret) {
-  const now = Date.now();
-  if (_swCache.token && now < _swCache.expires) return _swCache.token;
-  const url = `${SWINIOT_BASE}/open/api/getToken/${encodeURIComponent(username)}/${encodeURIComponent(password)}/${secret}`;
-  const r = await fetch(url);
-  const d = await r.json();
-  if (!d.success) throw new Error(d.message || 'Token error');
-  // data is "Bearer eyJ..."
-  const raw = d.data.startsWith('Bearer ') ? d.data.slice(7) : d.data;
-  _swCache.token = raw;
-  _swCache.expires = now + 25 * 60 * 1000; // refresh 25 min before 30-day expiry (conservative)
-  return raw;
-}
-
-async function swiniotHeaders(meter) {
-  // meter object may carry {apiUser, apiPass, apiSecret}; fall back to env-level defaults
-  const u = (meter && meter.apiUser) || '';
-  const p = (meter && meter.apiPass) || '';
-  const s = (meter && meter.apiSecret) || '';
-  if (!u) throw new Error('No API credentials stored for this meter. Please remove and re-add it.');
-  const tok = await swiniotToken(u, p, s);
-  return { 'Authorization': 'Bearer ' + tok };
-}
-
-async function swiniotMeterDetail(meter) {
-  const hdrs = await swiniotHeaders(meter);
-  const r = await fetch(`${SWINIOT_BASE}/open/api/meterDetail?meterSn=${encodeURIComponent(meter.serial)}`, { headers: hdrs });
-  const d = await r.json();
-  if (!d.success) throw new Error(d.message || 'Meter query failed');
-  return d.data; // { meterSn, leftDegree, currentDegree, meterPrice, meterOn, signalIntensity, … }
-}
-
-async function swiniotDeposit(meter, kwhAmount) {
-  const hdrs = await swiniotHeaders(meter);
-  const body = new URLSearchParams({ sn: meter.serial, amount: String(kwhAmount) });
-  const r = await fetch(`${SWINIOT_BASE}/open/meterApi/depositPower`, {
-    method: 'POST', headers: { ...hdrs, 'Content-Type': 'application/x-www-form-urlencoded' },
-    body: body.toString()
-  });
-  const d = await r.json();
-  if (!d.success) throw new Error(d.message || 'Recharge failed');
-  return d;
-}
-
-async function swiniotBind(meter) {
-  const hdrs = await swiniotHeaders(meter);
-  const body = new URLSearchParams({ sn: meter.serial, unitPrice: '1', ifPvCost: 'false' });
-  const r = await fetch(`${SWINIOT_BASE}/open/meterApi/meterBind`, {
-    method: 'POST', headers: { ...hdrs, 'Content-Type': 'application/x-www-form-urlencoded' },
-    body: body.toString()
-  });
-  const d = await r.json();
-  // "already bound" is fine — treat as success
-  const msg = (d.message || '').toLowerCase();
-  if (!d.success && !msg.includes('already') && !msg.includes('bound') && !msg.includes('exist')) throw new Error(d.message || 'Bind failed');
-  return d;
-}
-// ── END SWINIOT API ──────────────────────────────────────────────────────────
-
 // ── UTILS ──
-async function handleRegister() {
-  const first = document.getElementById('reg-first').value.trim();
-  const last  = document.getElementById('reg-last').value.trim();
-  const email = document.getElementById('reg-email').value.trim();
-  const phone = document.getElementById('reg-phone').value.trim();
-  const pass  = document.getElementById('reg-pass').value;
-  const pass2 = document.getElementById('reg-pass2').value;
-  if (!first || !last || !email || !pass) { alert('Please fill in all required fields.'); return; }
-  if (pass !== pass2) { alert('Passwords do not match.'); return; }
-  if (pass.length < 8) { alert('Password must be at least 8 characters.'); return; }
-  const btn = event.target;
-  btn.textContent = 'Creating account…'; btn.disabled = true;
-  try {
-    const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-    const { data, error } = await sb.auth.signUp({ email, password: pass,
-      options: { data: { full_name: first + ' ' + last, phone } }
-    });
-    if (error) throw error;
-    currentUser = data.user;
-    btn.textContent = 'Create account →'; btn.disabled = false;
-    // Go to app — show success state
-    document.getElementById('user-name').textContent = first + ' ' + last;
-    document.getElementById('user-email').textContent = email;
-    showScreen('screen-home'); showTab('home', document.querySelector('.nav-item'));
-  } catch(err) {
-    btn.textContent = 'Create account →'; btn.disabled = false;
-    alert('Registration failed: ' + (err.message || err));
-  }
-}
-
-function savePersonal() {
-  const btn = event.target;
-  btn.textContent = 'Saved ✓';
-  btn.style.background = '#009624';
-  setTimeout(() => { btn.textContent = 'Save changes'; btn.style.background = ''; }, 2000);
-}
-function toggleNotif(el) {
-  // placeholder — real app would persist to Supabase
-}
-
 function escHtml(str) {
   return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 }
