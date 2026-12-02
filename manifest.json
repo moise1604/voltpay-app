@@ -1,0 +1,39 @@
+{
+  "name": "VoltPay",
+  "short_name": "VoltPay",
+  "description": "Digital electricity vending and smart metering platform",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0D2B8A",
+  "theme_color": "#0D2B8A",
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Recharge a Meter",
+      "short_name": "Recharge",
+      "description": "Buy electricity tokens for a meter",
+      "url": "/?action=recharge",
+      "icons": [
+        {
+          "src": "/icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    }
+  ]
+}
