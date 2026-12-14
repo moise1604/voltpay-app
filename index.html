@@ -1285,7 +1285,7 @@ body::before {
     <div class="success-icon">
       <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
     </div>
-    <div class="modal-title" data-i18n="meterRecharged">Meter recharged!</div>
+    <div class="modal-title" id="success-title" data-i18n="meterRecharged">Meter recharged!</div>
     <div class="modal-sub" id="success-desc" data-i18n="meterRechargedDesc">Meter has been recharged successfully.</div>
     <div class="modal-detail">
       <div class="detail-row"><span data-i18n="amountLabel">Amount</span><span id="success-amount">—</span></div>
@@ -1329,7 +1329,7 @@ function dismissInstall() {
 
 // ── SUPABASE ──
 const SUPABASE_URL = 'https://odoesozpxyqetryrdejs.supabase.co';
-const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9kb2Vzb3pweHlxZXRyeXJkZWpzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQ0ODQ0NDgsImV4cCI6MjExMDA2MDQ0OH0.6y28lCkGGiupvR_Dk13g_lUn8EMq8axVNmbeHv86qwU';
+const SUPABASE_KEY = 'sb_publishable_LuwYaCqe4CLBzI2mkWMKlw_f7KXmEVC';
 let sb;
 try { sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY); } catch(e) { console.error('Supabase init failed', e); }
 
@@ -1748,50 +1748,107 @@ function selectPay(el) {
   el.classList.add('selected');
 }
 
+// ── PAYMENTS (real payment through the VoltPay backend) ──
+const PAY_METHOD_MAP = { 'mtn-rw': 'momo', 'airtel-rw': 'airtel', 'card': 'card' };
+async function vpCall(fn, body) {
+  const { data: { session } } = await sb.auth.getSession();
+  if (!session) throw new Error('Please sign in again.');
+  const r = await fetch(SUPABASE_URL + '/functions/v1/' + fn, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + session.access_token, 'apikey': SUPABASE_KEY },
+    body: JSON.stringify(body)
+  });
+  const d = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(d.error || 'Request failed');
+  return d;
+}
+
+function vpShowResult(title, desc, p) {
+  const el = (id) => document.getElementById(id);
+  el('success-title').textContent = title;
+  el('success-desc').textContent = desc;
+  if (p) {
+    const c = COUNTRIES[p.country] || { currency: p.currency || 'RWF' };
+    el('success-amount').textContent = Number(p.amount).toLocaleString() + ' ' + (p.currency || c.currency);
+    el('success-meter').textContent = p.meter_name || p.meter_serial || '—';
+    el('success-country').textContent = 'Rwanda';
+    el('success-pay').textContent = ({ momo: 'MTN Mobile Money', airtel: 'Airtel Money', card: 'Visa / Mastercard' })[p.method] || p.method || '—';
+    el('success-time').textContent = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) + ', ' + new Date().toLocaleDateString([], { month: 'short', day: 'numeric' });
+    el('success-ref').textContent = p.reference || '—';
+  }
+  el('success-modal').classList.add('open');
+}
+
+// Wait for the real result. Credit is only reported once the meter confirms.
+async function vpWatchPayment(ref) {
+  vpShowResult('Checking your payment…', 'Please wait. Do not close this page.', null);
+  const started = Date.now();
+  let last = null;
+  while (Date.now() - started < 180000) {
+    try {
+      last = await vpCall('pay-status', { reference: ref });
+      if (last.payment_status === 'failed') {
+        vpShowResult('Payment not completed', 'No money was taken for this order. You can try again.', last); return;
+      }
+      if (last.delivery_status === 'confirmed') {
+        vpShowResult('Meter recharged!', (last.meter_name || last.meter_serial) + ' — credit has been added.', last); return;
+      }
+      if (last.delivery_status === 'failed') {
+        vpShowResult('Payment received', 'We could not reach your meter yet. Your payment is safe. Contact support with your reference.', last); return;
+      }
+    } catch (e) { /* keep waiting */ }
+    await new Promise(r => setTimeout(r, 3000));
+  }
+  if (last && last.payment_status === 'success') {
+    vpShowResult('Payment received', 'Your credit is on its way and will reach the meter shortly. Your reference is shown below.', last);
+  } else {
+    vpShowResult('Still waiting', 'We have not received confirmation yet. If money left your account, it will be applied automatically. Reference shown below.', last);
+  }
+}
+
 async function showSuccess() {
   const sel    = document.getElementById('recharge-meter-select');
   const meters = getMeters();
   const mIdx   = sel.value;
   if (mIdx === '') { alert(t('pleaseSelectMeter')); return; }
   const meter  = meters[mIdx];
-  const amount = document.getElementById('recharge-amount').value;
+  const amount = Number(document.getElementById('recharge-amount').value);
   const selPay = document.querySelector('.pay-method.selected');
-  const method = selPay ? (selPay.dataset.payName || selPay.querySelector('.pay-name').textContent) : 'Unknown';
   if (!selPay) { alert(t('pleaseSelectPay')); return; }
-  const btn    = document.querySelector('#screen-recharge .btn-primary');
-  const c      = COUNTRIES[meter.country] || { currency: 'RWF' };
-
+  const method = PAY_METHOD_MAP[selPay.dataset.payId];
+  if (!method) { alert('This payment method is not available yet. Please choose MTN MoMo, Airtel Money or card.'); return; }
+  if (!meter.id) { alert('Please sign in again so your meter can be loaded.'); return; }
+  if (!Number.isInteger(amount) || amount < 500) { alert('Please enter a whole amount of at least 500 RWF.'); return; }
+  const btn = document.querySelector('#screen-recharge .btn-primary');
   btn.innerHTML = '<span class="spinner"></span>' + t('processing');
   btn.disabled = true;
-
   try {
-    // Real Swiniot depositPower call
-    await swiniotDeposit(meter, amount);
-    {
-      const data = { success: true };
-      const now = new Date();
-      document.getElementById('success-amount').textContent =
-        Number(amount).toLocaleString() + ' ' + c.currency;
-      document.getElementById('success-meter').textContent = meter.serial;
-      document.getElementById('success-country').textContent =
-        (c.flag || '') + ' ' + meter.country;
-      document.getElementById('success-pay').textContent = method;
-      document.getElementById('success-time').textContent =
-        now.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}) + ', ' +
-        now.toLocaleDateString([],{month:'short',day:'numeric'});
-      document.getElementById('success-ref').textContent =
-        'VP-' + Date.now().toString().slice(-8);
-      document.getElementById('success-desc').textContent =
-        (meter.nickname || meter.serial) + ' — ' + t('meterRechargedDesc');
-      document.getElementById('success-modal').classList.add('open');
-    }
-  } catch(e) {
-    alert('Recharge failed: ' + (e.message || 'Please try again.'));
+    const r = await vpCall('pay-start', { meter_id: meter.id, amount, method });
+    try { localStorage.setItem('vp_pending_ref', r.reference); } catch (e) {}
+    if (r.redirect_url) { window.location.href = r.redirect_url; return; }
+    await vpWatchPayment(r.reference);
+  } catch (e) {
+    alert('Payment could not start: ' + (e.message || 'Please try again.'));
   } finally {
     btn.textContent = t('rechargeBtn');
     btn.disabled = false;
   }
 }
+
+// Coming back from the payment page (PesaPal adds OrderMerchantReference to the address)
+window.addEventListener('load', () => {
+  setTimeout(async () => {
+    try {
+      const q = new URLSearchParams(location.search);
+      const ref = q.get('OrderMerchantReference') || q.get('ref') || '';
+      if (!ref) return;
+      history.replaceState(null, '', location.pathname);
+      const { data: { session } } = await sb.auth.getSession();
+      if (!session) return;
+      vpWatchPayment(ref);
+    } catch (e) {}
+  }, 1500);
+});
 
 function closeSuccess() {
   document.getElementById('success-modal').classList.remove('open');
